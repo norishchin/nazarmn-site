@@ -466,3 +466,53 @@ a.card:hover .thumb{transform:scale(1.015)}
 .hero-photo figcaption span{font-size:14px;color:rgba(255,255,255,.85)}
 .steps.plain li{grid-template-columns:minmax(0,1fr)}
 .steps.plain li::before{content:none}
+
+/* ===== photo pass, Nov 27 ===== */
+/* one label style everywhere: lake-blue, with a short rule in front */
+.chapter,.page-hero .stack > .label:first-child,.hero .stack > .label:first-child{display:flex;align-items:center;gap:12px;font-size:13px;line-height:16px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--lake);margin:0}
+.chapter::before,.page-hero .stack > .label:first-child::before,.hero .stack > .label:first-child::before{content:"";width:22px;height:1px;background:currentColor;flex:none}
+.band .label{color:var(--tint)}
+
+/* listing gallery */
+.gallery-sec{padding-block:clamp(16px,3vw,40px) clamp(56px,8vw,96px)}
+.gallery-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(20px,3vw,32px)}
+.gallery-nav{display:flex;gap:10px}
+.gnav{width:46px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.gnav:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.gnav:disabled{opacity:.35;cursor:default}
+.gallery{list-style:none;margin:0;padding:4px max(20px,calc((100vw - 1160px)/2 + 20px)) 12px;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,calc((100vw - 1160px)/2 + 20px));scrollbar-width:none;overscroll-behavior-x:contain}
+.gallery::-webkit-scrollbar{display:none}
+.gallery:focus-visible{outline:2px solid var(--lake);outline-offset:-2px}
+.g-item{flex:0 0 min(84vw,560px);scroll-snap-align:start}
+.g-item figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:var(--ink);aspect-ratio:3/2}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.g-item figure:hover img{transform:scale(1.03)}
+.g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;background:linear-gradient(to top,rgba(10,16,24,.78),rgba(10,16,24,0));color:#fff;display:flex;flex-direction:column;gap:1px}
+.g-item figcaption b{font-family:var(--serif);font-weight:600;font-size:20px}
+.g-item figcaption span{font-size:14px;color:rgba(255,255,255,.85)}
+@media (prefers-reduced-motion: reduce){.g-item img{transition:none}.g-item figure:hover img{transform:none}}
+
+/* path cards with a photo on top */
+.photo-card{padding:0;overflow:hidden}
+.photo-card > :not(.card-img){margin-inline:clamp(20px,3vw,28px)}
+.photo-card > .arrow{margin-bottom:clamp(20px,3vw,28px)}
+.card-img{aspect-ratio:16/10;overflow:hidden;background:var(--ink)}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+a.photo-card:hover .card-img img{transform:scale(1.04)}
+
+/* next-step band with a photo behind it */
+.band-photo{position:relative;isolation:isolate;background:var(--ink)}
+.band-photo .band-bg,.band-photo .band-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,22,36,.92) 0%,rgba(12,22,36,.78) 50%,rgba(12,22,36,.45) 100%)}
+.band-photo .section{padding-block:clamp(64px,9vw,120px)}
+
+/* home photos in page heroes */
+.home-shot img{aspect-ratio:4/5;object-fit:cover;object-position:50% 50%;border-radius:12px}
+
+/* language switch stays top right on phones too */
+.lang-m{display:none}
+@media (max-width:900px){
+.lang-m{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:4px;padding:10px 10px;color:rgba(247,243,236,.85);text-decoration:none;font:600 13px/1 var(--sans);letter-spacing:.04em;border-radius:8px}
+.lang-m:hover{color:#fff;background:rgba(220,235,239,.08)}
+}
+html[lang=uk] .hero-h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.02em}

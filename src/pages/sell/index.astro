@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { Picture } from "astro:assets";
-import laughingPhoto from "../../assets/photos/nazar-laughing.jpg";
+import heroHome from "../../assets/homes/farmington-twilight.jpg";
 const jsonld = [
  {
   "@context": "https://schema.org",
@@ -56,7 +56,7 @@ const jsonld = [
 <div class="stack lg"><p class="label">Sell a Home in the Minneapolis Suburbs</p><h1>Price it right, prep it right, sell it once.</h1>
 <p class="lead">Homes that sit get discounted. So we launch at a price the market agrees with, with the house ready for photos, and I keep you posted until closing.</p>
 <div><a class="btn primary" href="/book/">Book a 15-min call for a price range</a></div></div>
-<div class="photo"><Picture src={laughingPhoto} alt="Nazar Orishchin laughing, seated" widths={[400, 640, 900]} sizes="(max-width: 900px) 92vw, 460px" formats={["avif", "webp"]} loading="lazy" /></div>
+<figure class="photo hero-photo home-shot"><Picture src={heroHome} alt="Split-entry home at dusk with the lights on" widths={[400, 700, 1000]} sizes="(max-width: 900px) 92vw, 460px" formats={["avif", "webp"]} loading="eager" /><figcaption><b>Farmington</b><span>One of my listings, photographed at dusk</span></figcaption></figure>
 </div>
 <section class="rule"><div class="wrap section split">
 <div class="stack"><h2>How selling works</h2><p class="soft">Six steps from first walk-through to closing.</p></div>

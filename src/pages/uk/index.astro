@@ -10,6 +10,7 @@ import { agentSchema } from "../../lib/site";
 import ProfileStrip from "../../components/ProfileStrip.astro";
 import Experience from "../../components/Experience.astro";
 import Areas from "../../components/Areas.astro";
+import HomeGallery from "../../components/HomeGallery.astro";
 const faqs = [["Де ви працюєте?", "Переважно в західних і південних передмістях: Chaska, Chanhassen, Victoria, Eden Prairie, Hopkins, Savage, Shakopee, Burnsville, Prior Lake, Plymouth і Maple Grove. З інвесторами і комерційною нерухомістю працюю по всій Міннесоті."], ["Якими мовами ви розмовляєте?", "Українською, англійською та російською. Можна працювати будь-якою з них."], ["Чи можете допомогти продати і купити одночасно?", "Так. Я планую обидві угоди разом, щоб терміни збіглися і вам не довелося утримувати два будинки."], ["Ви працюєте з інвесторами і комерційною нерухомістю?", "Так. Багатоквартирні будинки, змішане призначення, торгівля, склади, церкви, автосалони і спеціальні об'єкти, зокрема угоди off-market і фінансування від продавця."], ["Як почати?", "Запишіться на 15-хвилинну розмову або напишіть на Nazar@ts-re.com. Розкажіть, що плануєте і в які терміни, і я скажу, як би я підійшов до цього."]];
 const jsonld = [agentSchema({ inLanguage: "uk" }), { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 ---
@@ -17,12 +18,14 @@ const jsonld = [agentSchema({ inLanguage: "uk" }), { "@context": "https://schema
 <div class="wrap hero" id="top">
 <div class="stack lg">
 <p class="label">RE/MAX Results · Team Steady · Ліцензія Міннесоти</p>
-<h1>Купуйте, продавайте та інвестуйте в Міннесоті з агентом, який рахує цифри.</h1>
+<h1 class="hero-h1">Купуйте, продавайте та інвестуйте в Міннесоті з агентом, який рахує цифри.</h1>
 <p class="lead">Мене звати Назар Оріщин. П'ять років я працював інженером, перш ніж прийти в нерухомість, тому кожну ціну, пропозицію та інвестицію перевіряю як технічну специфікацію, перш ніж ви підпишете. Усе пояснюю українською.</p>
 <div class="cta"><a class="btn primary" href="/book/">Запишіться на 15-хвилинну розмову</a><a class="arrow" href="https://nazarorishchin.teamsteadyrealestate.com/listing" target="_blank" rel="noopener">Пошук будинків на продаж</a></div>
 </div>
-<div class="photo"><Picture src={heroPhoto} alt="Назар Оріщин, агент з нерухомості" widths={[400, 640, 900]} sizes="(max-width: 900px) 92vw, 460px" formats={["avif", "webp"]} fetchpriority="high" loading="eager" /></div>
+<figure class="photo hero-photo"><Picture src={heroPhoto} alt="Назар Оріщин, агент з нерухомості" widths={[400, 640, 900]} sizes="(max-width: 900px) 92vw, 460px" formats={["avif", "webp"]} fetchpriority="high" loading="eager" /><figcaption><b>Назар Оріщин</b><span>RE/MAX Results · Team Steady</span></figcaption></figure>
 </div>
+
+<HomeGallery lang="uk" />
 
 <ProfileStrip lang="uk" jumps={[["#experience", "Досвід"], ["#reviews", "Відгуки"], ["#areas", "Де я працюю"], ["#contact", "Поговорімо"]]} />
 

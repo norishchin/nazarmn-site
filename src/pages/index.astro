@@ -9,6 +9,11 @@ import heroPhoto from "../assets/photos/nazar-orishchin.jpg";
 import { agentSchema, NOTE } from "../lib/site";
 import Experience from "../components/Experience.astro";
 import Areas from "../components/Areas.astro";
+import HomeGallery from "../components/HomeGallery.astro";
+import buyPhoto from "../assets/homes/open-living-kitchen.jpg";
+import sellPhoto from "../assets/homes/elko-new-market-twilight.jpg";
+import bothPhoto from "../assets/homes/richfield-twilight.jpg";
+import bandPhoto from "../assets/homes/burnsville-twilight.jpg";
 const faqs = [
   ["Where in Minnesota do you work?", "I work primarily in the west, southwest, and south suburbs of Minneapolis, Minnesota, with Waconia at the western edge of my usual area. I also work in the north and east metro, generally within about an hour's drive of downtown Minneapolis. Investment and commercial property is anywhere in Minnesota. Tell me where you're looking and when you want to move."],
   ["Can you help me buy and sell at the same time?", "Yes. We look at your likely sale proceeds and what you qualify for before choosing which home to put under contract first, so the timing works and you're not carrying two houses."],
@@ -18,17 +23,18 @@ const faqs = [
 ];
 const jsonld = [agentSchema({ inLanguage: "en" }), { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 ---
-<Base title={"Nazar Orishchin | Realtor in the Minneapolis Suburbs, Ukrainian-Speaking"} description={"Nazar Orishchin, RE/MAX Results agent for the west, southwest and south suburbs of Minneapolis. Buy, sell or invest. English, Ukrainian and Russian."} lang="en" active="" hideLang jsonld={jsonld}>
+<Base title={"Nazar Orishchin | Realtor in the Minneapolis Suburbs, Ukrainian-Speaking"} description={"Nazar Orishchin, RE/MAX Results agent for the west, southwest and south suburbs of Minneapolis. Buy, sell or invest. English, Ukrainian and Russian."} lang="en" active="" jsonld={jsonld}>
 <div class="wrap hero" id="top">
 <div class="stack lg">
 <p class="kicker">Minnesota Real Estate</p>
 <h1 class="hero-h1">A clearer way to <span class="accent">buy or sell</span> in Minnesota.</h1>
 <p class="lead">I'm Nazar Orishchin with Team Steady at RE/MAX Results. I help buyers and sellers in the Minneapolis suburbs understand the price, weigh their options, and know what happens next.</p>
 <div class="cta"><a class="btn primary" href="#expect">See how I work</a><a class="btn ghost" href="/book/">Book a 15-minute call</a></div>
-<p class="hero-langs"><a href="/uk/" hreflang="uk" lang="uk">Українською</a></p>
 </div>
 <figure class="photo hero-photo"><Picture src={heroPhoto} alt="Nazar Orishchin, real estate agent, in a gray blazer" widths={[400, 640, 900]} sizes="(max-width: 900px) 92vw, 460px" formats={["avif", "webp"]} fetchpriority="high" loading="eager" /><figcaption><b>Nazar Orishchin</b><span>RE/MAX Results · Team Steady</span></figcaption></figure>
 </div>
+
+<HomeGallery lang="en" />
 
 <section class="rule" id="expect"><div class="wrap section split">
 <div class="stack"><p class="kicker">How I work</p><h2>What you can expect from your agent.</h2>
@@ -48,9 +54,9 @@ const jsonld = [agentSchema({ inLanguage: "en" }), { "@context": "https://schema
 <section class="rule"><div class="wrap section stack lg" id="paths">
 <div class="stack"><p class="chapter">Your next step</p><h2>What are you trying to do?</h2></div>
 <div class="grid g3">
-<a class="card" href="/buy/"><p class="label">Buy a home</p><h3>Know the price before you write the offer.</h3><p class="soft grow">Set your budget, compare towns, and understand the condition and price before you write an offer.</p><span class="arrow">How buying works</span></a>
-<a class="card" href="/sell/"><p class="label">Sell your home</p><h3>Know what you'll walk away with.</h3><p class="soft grow">Get a price range from recent sales, decide what's worth fixing, and see what you could walk away with.</p><span class="arrow">How selling works</span></a>
-<a class="card" href="/book/"><p class="label">Buy and sell together</p><h3>Plan both moves as one.</h3><p class="soft grow">Compare which move to make first and plan around financing, closing dates, and the risk of overlap.</p><span class="arrow">Plan it on a call</span></a>
+<a class="card photo-card" href="/buy/"><div class="card-img"><Picture src={buyPhoto} alt="Open living room, dining area and kitchen" widths={[400, 700]} sizes="(max-width: 900px) 92vw, 360px" formats={["avif", "webp"]} loading="lazy" /></div><p class="label">Buy a home</p><h3>Know the price before you write the offer.</h3><p class="soft grow">Set your budget, compare towns, and understand the condition and price before you write an offer.</p><span class="arrow">How buying works</span></a>
+<a class="card photo-card" href="/sell/"><div class="card-img"><Picture src={sellPhoto} alt="Split-level home at dusk with the lights on" widths={[400, 700]} sizes="(max-width: 900px) 92vw, 360px" formats={["avif", "webp"]} loading="lazy" /></div><p class="label">Sell your home</p><h3>Know what you'll walk away with.</h3><p class="soft grow">Get a price range from recent sales, decide what's worth fixing, and see what you could walk away with.</p><span class="arrow">How selling works</span></a>
+<a class="card photo-card" href="/book/"><div class="card-img"><Picture src={bothPhoto} alt="Rambler at dusk under fall trees" widths={[400, 700]} sizes="(max-width: 900px) 92vw, 360px" formats={["avif", "webp"]} loading="lazy" /></div><p class="label">Buy and sell together</p><h3>Plan both moves as one.</h3><p class="soft grow">Compare which move to make first and plan around financing, closing dates, and the risk of overlap.</p><span class="arrow">Plan it on a call</span></a>
 </div>
 <p>Looking at a duplex, apartment building, or commercial property? <a class="arrow" href="/commercial/">See how I work with investors</a></p>
 </div></section>
@@ -93,7 +99,7 @@ const jsonld = [agentSchema({ inLanguage: "en" }), { "@context": "https://schema
 </div></section>
 
 <div id="contact"></div>
-<section class="band"><div class="wrap section tight band-grid">
+<section class="band band-photo"><Picture src={bandPhoto} alt="Renovated split-entry home in Burnsville at dusk" widths={[800, 1400, 2000]} sizes="100vw" formats={["avif", "webp"]} loading="lazy" class="band-bg" /><div class="wrap section tight band-grid">
 <div class="stack"><p class="label">Next step</p><h2>Start with a short call.</h2><p class="soft">In 15 minutes we'll cover your timing, the area you're looking at, and your budget, and agree on a next step. No pressure, and you'll leave with a plan whether or not we work together.</p></div>
 <div class="stack" style="align-items:flex-start"><a class="btn primary" href="/book/">Book a 15-min call</a>
 <a class="arrow light" href="mailto:Nazar@ts-re.com">Or email Nazar@ts-re.com</a></div>

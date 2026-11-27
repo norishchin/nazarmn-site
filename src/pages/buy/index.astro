@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { Picture } from "astro:assets";
-import smilingPhoto from "../../assets/photos/nazar-smiling.jpg";
+import heroHome from "../../assets/homes/burnsville-kitchen.jpg";
 const jsonld = [
  {
   "@context": "https://schema.org",
@@ -56,7 +56,7 @@ const jsonld = [
 <div class="stack lg"><p class="label">Buy a Home in the Minneapolis Suburbs</p><h1>Buy the right house at the right price.</h1>
 <p class="lead">You get an agent who reads the disclosures, checks the comps, and tells you when to walk away. First home or fifth, the process is the same and I explain each step.</p>
 <div class="cta"><a class="btn primary" href="https://nazarorishchin.teamsteadyrealestate.com/listing" target="_blank" rel="noopener">Search homes for sale</a><a class="arrow" href="/book/">Or book a 15-min call</a></div></div>
-<div class="photo"><Picture src={smilingPhoto} alt="Nazar Orishchin standing by a window" widths={[400, 640, 900]} sizes="(max-width: 900px) 92vw, 460px" formats={["avif", "webp"]} loading="lazy" /></div>
+<figure class="photo hero-photo home-shot"><Picture src={heroHome} alt="Renovated white kitchen with quartz counters" widths={[400, 700, 1000]} sizes="(max-width: 900px) 92vw, 460px" formats={["avif", "webp"]} loading="eager" /><figcaption><b>Burnsville</b><span>Kitchen from one of my listings</span></figcaption></figure>
 </div>
 <section class="rule"><div class="wrap section split">
 <div class="stack"><h2>How buying works</h2><p class="soft">Seven steps, in order.</p></div>
