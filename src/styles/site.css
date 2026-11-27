@@ -296,7 +296,7 @@ a.card:hover{border-color:var(--lake);transform:translateY(-2px)}
 [id]{scroll-margin-top:72px}
 
 /* ---- experience ---- */
-.exp{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.exp{display:grid;grid-template-columns:1fr 2fr;gap:24px}
 .exp-me,.exp-team{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
 .exp-me{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .exp-me .label{color:var(--tint)}
@@ -324,16 +324,9 @@ a.card:hover{border-color:var(--lake);transform:translateY(-2px)}
 .exp-rating{margin:14px 0 6px;padding-top:14px;border-top:1px solid rgba(220,235,239,.2)}
 .exp-rating b{font-family:var(--serif);font-size:22px;margin-right:4px}
 .exp-me a{color:var(--tint)}
+.exp-grid{grid-template-columns:repeat(3,1fr)}
 .exp-rating b{display:block}
-.exp-grid.two{grid-template-columns:repeat(2,1fr);gap:24px 28px}
-.exp-me .exp-grid b{color:var(--paper)}
-.exp-me .exp-grid > div > span{color:rgba(247,243,236,.75)}
-.exp-grid > div > span{display:block;margin-top:4px}
-.exp-rank{border-top:1px solid var(--line);padding-top:14px;font-size:15px}
-.exp-rank b{font-family:var(--serif);font-size:20px;margin-right:2px}
-.exp-snap{font-size:14px;color:var(--soft)}
-.exp-note p+p{margin-top:8px}
-@media (max-width:420px){.exp-grid.two{grid-template-columns:1fr}}
+@media (max-width:600px){.exp-grid{grid-template-columns:repeat(2,1fr)}}
 
 /* header: name centered on wide screens, links split left and right */
 @media (min-width:1180px){

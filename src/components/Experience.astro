@@ -1,7 +1,5 @@
 ---
-// Split proof block: Nazar's own record on the left, Team Steady on the right (stacked Nazar first on mobile).
-// Final numbers are server-rendered; counts animate once, ratings and rankings stay static.
-import { TEAM, ME, type Lang } from "../lib/site";
+import { TEAM, type Lang } from "../lib/site";
 import { getGoogleRating } from "../lib/google";
 import CountUp from "./CountUp.astro";
 const g = await getGoogleRating();
@@ -9,37 +7,35 @@ const { lang = "en" } = Astro.props as { lang?: Lang };
 const uk = lang === "uk";
 const rt = TEAM.realtrends, z = TEAM.zillow;
 const total = z.totalSales.toLocaleString("en-US");
-const zFloor = Math.floor(z.totalSales / 100) * 100;
 ---
 <section class="rule" id="experience"><div class="wrap section stack lg">
   <div class="stack"><p class="chapter">{uk ? "Досвід" : "Experience"}</p><h2>{uk ? "Досвід, який можна перевірити." : "Experience you can check."}</h2>
-  <p class="soft">{uk ? "Ліворуч мої власні угоди. Праворуч команда, частиною якої я є." : "My own record on the left. The team I'm part of on the right."}</p></div>
+  <p class="soft">{uk ? "Мої угоди, плюс команда, яка стоїть за кожною з них." : "My own closings, plus the team behind every one of them."}</p></div>
   <div class="exp">
     <div class="exp-me">
-      <p class="label">{uk ? "Назар особисто" : "Nazar"}</p>
-      <div class="exp-grid two">
-        <div><b><CountUp value={ME.transactions} suffix="+" /></b><span>{uk ? "угод за кар'єру" : "Career transactions"}</span></div>
-        <div><b><CountUp value={ME.volumeM} prefix="$" suffix="M+" /></b><span>{uk ? "обсяг продажів за кар'єру" : "Career sales volume"}</span></div>
-        <div><b>{g.rating.toFixed(1)}★</b><span>{uk ? `рейтинг Google, ${g.count} відгуків` : `Google rating from ${g.count} reviews`}</span></div>
-      </div>
-      <p class="soft small">{uk ? "Плюс 5 років інженером до нерухомості." : "Plus 5 years as an engineer before real estate."}</p>
+      <p class="label">{uk ? "Особисто" : "Me"}</p>
+      <p class="exp-big"><CountUp value={100} suffix="+" /></p>
+      <p>{uk ? "угод за кар'єру" : "career transactions"}</p>
+      <p class="exp-rating"><b><CountUp value={g.rating} decimals={1} suffix="★" /></b>{uk ? `рейтинг Google, ${g.count} відгуків` : `Google rating from ${g.count} reviews`}</p>
+      <p><a href="/reviews/">{uk ? "Читати відгуки" : "Read the reviews"}</a></p>
+      <p class="soft">{uk ? "Плюс 5 років інженером до нерухомості." : "Plus 5 years as an engineer before real estate."}</p>
     </div>
     <div class="exp-team">
-      <p class="label">{uk ? "Team Steady, RE/MAX Results" : "Team Steady at RE/MAX Results"}</p>
-      <div class="exp-grid two">
-        <div><b><CountUp value={zFloor} suffix="+" /></b><span>{uk ? "продажів команди на Zillow" : "Team sales recorded on Zillow"}</span></div>
-        <div><b><CountUp value={Math.round(rt.volumeM * 10) / 10} decimals={1} prefix="$" suffix="M" /></b><span>{uk ? `обсяг продажів команди, ${rt.year}` : `Team sales volume, ${rt.year}`}</span></div>
-        <div><b><CountUp value={rt.sides} /></b><span>{uk ? `угод (transaction sides), ${rt.year}` : `Transaction sides, ${rt.year}`}</span></div>
-        <div><b>{z.rating.toFixed(1)}★</b><span>{uk ? `на Zillow, ${z.reviews} відгуків про команду` : `Zillow rating from ${z.reviews} team reviews`}</span></div>
+      <p class="label">{uk ? "Моя команда: Team Steady, RE/MAX Results" : "My team: Team Steady, RE/MAX Results"}</p>
+      <div class="exp-grid">
+        <div><b><CountUp value={z.totalSales} /></b><span>{uk ? "продажів командою загалом" : "total team sales"}</span></div>
+        <div><b>No. {rt.mnRank}</b><span>{uk ? `команда в Міннесоті за кількістю угод і обсягом (${rt.year})` : `team in Minnesota by sides and volume (${rt.year})`}</span></div>
+        <div><b>No. {rt.cityRank}</b><span>{uk ? `у ${rt.city} за кількістю угод і обсягом (${rt.year})` : `in ${rt.city} by sides and volume (${rt.year})`}</span></div>
+        <div><b><CountUp value={rt.sides} /></b><span>{uk ? `угод (sides) у ${rt.year} році` : `transaction sides in ${rt.year}`}</span></div>
+        <div><b><CountUp value={rt.volumeM} decimals={2} prefix="$" suffix="M" /></b><span>{uk ? `обсяг продажів у ${rt.year} році` : `sales volume in ${rt.year}`}</span></div>
+        <div><b><CountUp value={z.rating} decimals={1} suffix="★" /></b><span>{uk ? `на Zillow, ${z.reviews} відгуків про команду` : `on Zillow from ${z.reviews} team reviews`}</span></div>
       </div>
-      <p class="exp-rank"><b>No. {rt.mnRank}</b> {uk ? "у Міннесоті серед великих команд за обсягом продажів і кількістю угод." : "in Minnesota among large teams for sales volume and transaction sides."} <span class="soft">{uk ? `RealTrends Verified, рейтинг 2026 року за продажами ${rt.year}.` : `RealTrends Verified 2026 rankings, based on ${rt.year} sales.`}</span></p>
+      <p class="soft small">{uk ? "Джерела:" : "Sources:"} <a href={rt.url}>RealTrends Verified</a>, <a href={z.url}>Zillow</a>.</p>
     </div>
   </div>
-  <p class="exp-snap">{uk ? "Знімок відгуків · листопад 2026" : `Review snapshot · ${ME.asOf}`} · <a href="/reviews/">{uk ? "Читати відгуки клієнтів" : "Read client reviews"}</a></p>
   <details class="exp-note">
-    <summary>{uk ? "Як рахуються ці цифри" : "How these numbers are counted"}</summary>
-    {uk ? <p>Мої цифри за кар'єру охоплюють лише мої власні угоди, станом на листопад 2026 року. Цифри Team Steady включають роботу всіх членів команди. Zillow показує {total} продажів і {z.reviews} відгуків команди, зафіксованих на платформі, перевірено 18 листопада 2026 року. Цифри і рейтинг RealTrends з видання 2026 року, за продажами {rt.year} року. Одна transaction side означає представництво покупця або продавця.</p>
-       : <p>My career numbers cover my own transactions, as of {ME.asOf}. Team Steady's numbers include the team's work across members. Zillow shows {total} team sales and {z.reviews} team reviews recorded on its platform, checked {z.checked}. The RealTrends figures and ranking are from its 2026 edition and use {rt.year} production. A transaction side counts buyer or seller representation.</p>}
-    <p>{uk ? "Джерела:" : "Sources:"} <a href={rt.url}>RealTrends Verified</a>, <a href={z.url}>Zillow</a>, <a href="/reviews/">{uk ? "мої відгуки Google" : "my Google reviews"}</a>.</p>
+    <summary>{uk ? "Що входить у ці цифри" : "What these numbers include"}</summary>
+    {uk ? <p>«100+ угод» це угоди, які я особисто закрив за свою кар'єру. Цифри команди стосуються всієї Team Steady в RE/MAX Results, частиною якої я є. RealTrends Verified: рейтинги на основі даних про продажі за {rt.year} рік, перевірено в листопаді 2026 року. Zillow: профіль команди, {total} продажів загалом і {z.last12} за останні 12 місяців, перевірено 18 листопада 2026 року.</p>
+       : <p>"100+ career transactions" is deals I've personally closed. The team numbers cover all of Team Steady at RE/MAX Results, which I'm part of. RealTrends Verified: rankings based on {rt.year} sales data, checked {rt.checked}. Zillow: team profile showing {total} total sales and {z.last12} in the last 12 months, checked {z.checked}.</p>}
   </details>
 </div></section>
