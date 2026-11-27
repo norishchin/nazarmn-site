@@ -1,20 +1,51 @@
 ---
+// Service-area directory with a "Find your city" filter. Every name is in the HTML; the filter only hides rows.
 import { AREAS } from "../data/areas";
 import { TOWNS } from "../data/towns";
 import type { Lang } from "../lib/site";
-const { lang = "en" } = Astro.props as { lang?: Lang };
+const { lang = "en", heading = true } = Astro.props as { lang?: Lang; heading?: boolean };
 const uk = lang === "uk";
 const page = (c: string) => TOWNS.find((t) => t.name === c);
+const count = AREAS.reduce((n, a) => n + a.cities.length, 0);
 ---
 <section class="rule" id="areas"><div class="wrap section stack lg">
   <div class="stack"><p class="chapter">{uk ? "Де я працюю" : "Where I work"}</p>
-    <h2>{uk ? "Західні та південні передмістя, і вся Міннесота для інвестицій." : "The west and south metro, and all of Minnesota for investment property."}</h2>
-    <p class="soft">{uk ? "Міста з посиланням мають сторінку з цінами, плюсами і мінусами." : "Linked towns have their own page with prices, pros and cons."} <a href="/towns/">{uk ? "Порівняти всі міста" : "Compare them side by side"}</a></p></div>
+    {heading && <h2>{uk ? "Західні, південно-західні та південні передмістя Міннеаполіса." : "The west, southwest and south suburbs of Minneapolis."}</h2>}
+    <p class="lead">{uk ? "Мій звичайний район для житлової нерухомості: західні, південно-західні та південні передмістя Міннеаполіса, на захід аж до Waconia. Комерційна та інвестиційна нерухомість по всій Міннесоті." : "My usual residential area is the west, southwest, and south suburbs of Minneapolis, Minnesota, stretching west to Waconia. Commercial and investment property is anywhere in Minnesota."}</p>
+    <p class="soft">{uk ? "Міста з посиланням мають власну сторінку з цінами." : "Linked towns have their own guide with prices, pros and cons."} <a href="/towns/">{uk ? "Порівняти ціни за містами" : "Compare home prices by town"}</a></p></div>
+  <div class="area-find" data-area-find hidden>
+    <label for="area-q">{uk ? "Знайдіть своє місто" : "Find your city"}</label>
+    <input id="area-q" type="search" autocomplete="off" spellcheck="false" placeholder={uk ? "Напр., Excelsior" : "For example, Excelsior"} aria-describedby="area-status" />
+    <p id="area-status" class="soft small" role="status" aria-live="polite">{uk ? `${count} громад` : `${count} communities`}</p>
+  </div>
   <div class="areas">
     {AREAS.map((a) => (
-      <div><h3>{uk ? a.regionUk : a.region}</h3>
-        <ul>{a.cities.map((c) => { const t = page(c); return <li>{t ? <a href={`/${t.slug}/`}>{c}</a> : c}</li>; })}</ul>
+      <div class="area-group"><h3>{uk ? a.regionUk : a.region}</h3>
+        <ul>{a.cities.map((c) => { const t = page(c); return <li data-city={c}>{t ? <a href={`/${t.slug}/`}>{c}</a> : c}</li>; })}</ul>
       </div>
     ))}
   </div>
+  <p class="area-none" data-area-none hidden>{uk ? "Цього міста немає в списку, але я, ймовірно, там працюю. " : "That one isn't on the list, but I may well work there. "}<a href="/book/">{uk ? "Запитайте про свій район" : "Ask about your area"}</a></p>
+  <div class="area-more">
+    <h3>{uk ? "Шукаєте деінде в метро?" : "Looking somewhere else in the metro?"}</h3>
+    <p>{uk ? "Я працюю і в північному та східному метро, загалом у межах приблизно години їзди від центру Міннеаполіса. Зазвичай я веду три-чотири покупців одночасно, щоб мати час на покази і відповіді на запитання. Розкажіть, де шукаєте і коли хочете переїхати." : "I work in the north and east metro too, generally within about an hour's drive of downtown Minneapolis. I usually work with three or four buyers at a time so I can make time for showings and be available for questions. Tell me where you're looking and when you'd like to move."}</p>
+    <p><a class="arrow" href="/book/">{uk ? "Запитайте про свій район" : "Ask about your area"}</a></p>
+  </div>
 </div></section>
+<script is:inline>
+(function () {
+  var box = document.querySelector("[data-area-find]"); if (!box) return;
+  var root = box.parentElement, input = box.querySelector("input"), status = box.querySelector("[role=status]");
+  var none = root.querySelector("[data-area-none]"), items = root.querySelectorAll("li[data-city]"), groups = root.querySelectorAll(".area-group");
+  var uk = document.documentElement.lang === "uk", base = status.textContent;
+  var norm = function (s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\bsaint\b/g, "st").replace(/\bst\b\.?/g, "st").replace(/[^a-z0-9]+/g, " ").trim(); };
+  box.hidden = false;
+  input.addEventListener("input", function () {
+    var q = norm(input.value), shown = 0;
+    items.forEach(function (li) { var hit = !q || norm(li.dataset.city).indexOf(q) !== -1; li.hidden = !hit; if (hit) shown++; });
+    groups.forEach(function (g) { g.hidden = !g.querySelector("li:not([hidden])"); });
+    none.hidden = shown > 0;
+    status.textContent = !q ? base : shown ? (uk ? "Знайдено: " + shown : shown + (shown === 1 ? " match" : " matches")) : (uk ? "Не знайдено" : "No matches");
+  });
+})();
+</script>

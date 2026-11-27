@@ -26,6 +26,9 @@ export const TOWNS = [
   "Shakopee", "Burnsville", "Prior Lake", "Plymouth", "Maple Grove",
 ];
 
+// Nazar's own record, as of his five-year anniversary update (November 2026).
+export const ME = { transactions: 100, volumeM: 43, asOf: "November 2026" };
+
 // Team record. Always shown as TEAM results, with source and date. Nazar's own line is "100+ career transactions" (never "since 2022").
 export const TEAM = {
   realtrends: {

@@ -147,7 +147,7 @@ els.forEach(function(el){el.classList.add("reveal");var i=Array.prototype.indexO
     return el.dataset.prefix + n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) + el.dataset.suffix;
   };
   var run = function (el) {
-    var to = +el.dataset.to, start = null, dur = 1350, done = false;
+    var to = +el.dataset.to, start = null, dur = 1200, done = false;
     var finish = function () { if (!done) { done = true; el.textContent = fmt(el, to); } };
     var step = function (t) {
       if (done) return;
@@ -165,6 +165,9 @@ els.forEach(function(el){el.classList.add("reveal");var i=Array.prototype.indexO
     entries.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); run(en.target); } });
   }, { threshold: 0.5 });
   els.forEach(function (el) { io.observe(el); });
+  var mq = matchMedia("(prefers-reduced-motion: reduce)");
+  var stop = function () { if (!mq.matches) return; io.disconnect(); els.forEach(function (el) { el.textContent = fmt(el, +el.dataset.to); }); };
+  if (mq.addEventListener) mq.addEventListener("change", stop);
 })();
 </script>
 </body>

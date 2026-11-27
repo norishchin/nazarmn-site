@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import NextStep from "../../components/NextStep.astro";
+import Areas from "../../components/Areas.astro";
 import { TOWNS, SOURCE, METRO, YEAR, YEARS, UPDATED, money } from "../../data/towns";
 import { SITE } from "../../lib/site";
 const rows = [...TOWNS].sort((a, b) => b.medians[4] - a.medians[4]);
@@ -58,5 +59,6 @@ const jsonld = [
     <p>Town-wide numbers hide a lot. Two homes a mile apart can sell very differently. For your house or your price range, I'll pull the recent sales that actually compare.</p>
   </div>
 </div></section>
+<Areas lang="en" />
 <NextStep head="Want the numbers for your street?" text="Tell me the town and price range. I'll pull recent sales that actually compare and walk you through them." />
 </Base>

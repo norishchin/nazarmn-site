@@ -296,7 +296,7 @@ a.card:hover{border-color:var(--lake);transform:translateY(-2px)}
 [id]{scroll-margin-top:72px}
 
 /* ---- experience ---- */
-.exp{display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .exp-me,.exp-team{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
 .exp-me{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .exp-me .label{color:var(--tint)}
@@ -324,9 +324,16 @@ a.card:hover{border-color:var(--lake);transform:translateY(-2px)}
 .exp-rating{margin:14px 0 6px;padding-top:14px;border-top:1px solid rgba(220,235,239,.2)}
 .exp-rating b{font-family:var(--serif);font-size:22px;margin-right:4px}
 .exp-me a{color:var(--tint)}
-.exp-grid{grid-template-columns:repeat(3,1fr)}
 .exp-rating b{display:block}
-@media (max-width:600px){.exp-grid{grid-template-columns:repeat(2,1fr)}}
+.exp-grid.two{grid-template-columns:repeat(2,1fr);gap:24px 28px}
+.exp-me .exp-grid b{color:var(--paper)}
+.exp-me .exp-grid > div > span{color:rgba(247,243,236,.75)}
+.exp-grid > div > span{display:block;margin-top:4px}
+.exp-rank{border-top:1px solid var(--line);padding-top:14px;font-size:15px}
+.exp-rank b{font-family:var(--serif);font-size:20px;margin-right:2px}
+.exp-snap{font-size:14px;color:var(--soft)}
+.exp-note p+p{margin-top:8px}
+@media (max-width:420px){.exp-grid.two{grid-template-columns:1fr}}
 
 /* header: name centered on wide screens, links split left and right */
 @media (min-width:1180px){
@@ -428,3 +435,19 @@ a.card:hover .thumb{transform:scale(1.015)}
 .site-footer .wordmark{display:flex}
 .leaf-inline{display:inline-block;vertical-align:-2px;margin-right:6px}
 .note-strip .leaf-inline{color:var(--ink)}
+/* ---- service-area finder ---- */
+.area-find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;max-width:560px}
+.area-find label{font-weight:600;width:100%}
+.area-find input{flex:1 1 240px;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.area-find input:focus-visible{outline:2px solid var(--lake);outline-offset:1px}
+.area-group[hidden],.areas li[hidden]{display:none}
+.area-none{background:var(--tint);padding:14px 18px;border-radius:6px}
+.area-more{border-top:1px solid var(--line);padding-top:24px;max-width:720px;display:flex;flex-direction:column;gap:10px}
+
+/* ---- newsletter panel (The Nazar Note brand: deep green, cream) ---- */
+.note-panel{background:#0c3031;color:#f7f0e5;border-radius:12px;padding:clamp(24px,4vw,36px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.note-panel .label{color:rgba(247,240,229,.75)}
+.note-panel p{max-width:56ch}
+.note-panel .btn{background:#f7f0e5;color:#0c3031}
+.note-panel .btn:hover{background:#fff;color:#0c3031}
+.note-panel .leaf-inline{color:#f7f0e5;vertical-align:-3px;margin-right:8px}

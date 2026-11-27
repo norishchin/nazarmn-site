@@ -6,101 +6,98 @@ import PostCard from "../components/PostCard.astro";
 import { Picture } from "astro:assets";
 import aboutPhoto from "../assets/photos/nazar-orishchin-about.jpg";
 import heroPhoto from "../assets/photos/nazar-orishchin.jpg";
-import { agentSchema } from "../lib/site";
+import { agentSchema, NOTE } from "../lib/site";
 import ProfileStrip from "../components/ProfileStrip.astro";
 import Experience from "../components/Experience.astro";
 import Areas from "../components/Areas.astro";
-const faqs = [["Where do you work?", "Mostly the west and south metro: Chaska, Chanhassen, Victoria, Eden Prairie, Hopkins, Savage, Shakopee, Burnsville, Prior Lake, Plymouth and Maple Grove. I work with investors and commercial property anywhere in Minnesota."], ["Which languages do you speak?", "English, Ukrainian and Russian. You can work with me in any of them."], ["Can you help me sell and buy at the same time?", "Yes. I plan both sides together so the timing works and you're not carrying two houses."], ["Do you work with investors and commercial property?", "Yes. Apartments, mixed use, retail, strip centers, warehouses, churches, dealerships and special-use property, including off-market deals and seller financing."], ["How do I get started?", "Book a 15-minute call, or email Nazar@ts-re.com. Tell me what you're trying to do and your timeline, and I'll tell you how I'd approach it."]];
+const faqs = [
+  ["Where in Minnesota do you work?", "I work primarily in the west, southwest, and south suburbs of Minneapolis, Minnesota, with Waconia at the western edge of my usual area. I also work in the north and east metro, generally within about an hour's drive of downtown Minneapolis. Investment and commercial property is anywhere in Minnesota. Tell me where you're looking and when you want to move."],
+  ["Can you help me buy and sell at the same time?", "Yes. We look at your likely sale proceeds and what you qualify for before choosing which home to put under contract first, so the timing works and you're not carrying two houses."],
+  ["What languages do you speak?", "I work in English, Ukrainian, and Russian."],
+  ["Do you work with investors and commercial property?", "Yes. Apartments, mixed use, retail, strip centers, warehouses, churches, dealerships and special-use property, including off-market deals and seller financing."],
+  ["How do I get started?", "Book a 15-minute call to talk about your timing, area, and budget, or email Nazar@ts-re.com."],
+];
 const jsonld = [agentSchema({ inLanguage: "en" }), { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 ---
-<Base title={"Nazar Orishchin | Ukrainian-Speaking Realtor in Minnesota & Twin Cities"} description={"Nazar Orishchin, RE/MAX Results agent for Chaska, Chanhassen and the west metro. Homes, multifamily and commercial property. English and Ukrainian."} lang="en" active="" jsonld={jsonld}>
+<Base title={"Nazar Orishchin | Realtor in the Minneapolis Suburbs, Ukrainian-Speaking"} description={"Nazar Orishchin, RE/MAX Results agent for the west, southwest and south suburbs of Minneapolis. Buy, sell or invest. English, Ukrainian and Russian."} lang="en" active="" jsonld={jsonld}>
 <div class="wrap hero" id="top">
 <div class="stack lg">
-<p class="label">RE/MAX Results · Team Steady · Licensed in Minnesota</p>
-<h1>Buy, sell or invest in the west metro with an agent who runs the numbers.</h1>
-<p class="lead">I'm Nazar Orishchin. I worked as an engineer for five years before real estate, so every price, offer and investment gets checked like a spec sheet before you sign.</p>
-<div class="cta"><a class="btn primary" href="/book/">Book a 15-min call</a><a class="arrow" href="https://nazarorishchin.teamsteadyrealestate.com/listing" target="_blank" rel="noopener">Search homes for sale</a></div>
+<p class="label">Minnesota Real Estate · RE/MAX Results · Team Steady</p>
+<h1>A clearer way to buy or sell in Minnesota.</h1>
+<p class="lead">I'm Nazar Orishchin with Team Steady at RE/MAX Results. I help buyers and sellers in the Minneapolis suburbs understand the price, weigh their options, and know what happens next.</p>
+<div class="cta"><a class="btn primary" href="/book/">Book a 15-min call</a><a class="arrow" href="https://nazarorishchin.teamsteadyrealestate.com/listing" target="_blank" rel="noopener">Search homes for sale</a><a class="arrow" href="#expect">See how I work</a></div>
 </div>
 <div class="photo"><Picture src={heroPhoto} alt="Nazar Orishchin, real estate agent, in a gray blazer" widths={[400, 640, 900]} sizes="(max-width: 900px) 92vw, 460px" formats={["avif", "webp"]} fetchpriority="high" loading="eager" /></div>
 </div>
 
-<ProfileStrip lang="en" jumps={[["#experience", "Experience"], ["#reviews", "Client reviews"], ["#areas", "Where I work"], ["#contact", "Let's talk"]]} />
+<ProfileStrip lang="en" jumps={[["#expect", "How I work"], ["#paths", "Buy or sell"], ["#experience", "Experience"], ["#areas", "Where I work"], ["#contact", "Let's talk"]]} />
 
+<section class="rule" id="expect"><div class="wrap section split">
+<div class="stack"><p class="chapter">What to expect</p><h2>What should you expect from your real estate agent?</h2>
+<p class="lead">You should be able to ask a question, get a straight answer, and know why your agent is recommending a price, an offer, or a next step. Here's how that works when you work with me.</p>
+<p><b>You'll work directly with me, and I'm part of Team Steady at RE/MAX Results.</b></p>
+</div>
+<div class="stack lg">
+<ol class="steps">
+<li><div><h3>How do I know what's a fair price?</h3><p>If you're buying, I'll show you which recent sales I'm using to evaluate the price and how the home compares. If you're selling, we'll look at your price range, likely costs, and what you might take home.</p></div></li>
+<li><div><h3>What could change the plan?</h3><p>We'll talk through the things that can affect the decision, such as condition, inspection findings, timing, and offer terms. For a seller, that includes what is worth fixing before listing.</p></div></li>
+<li><div><h3>How will I know what happens next?</h3><p>We'll set a clear next step and talk through when you need to make a decision. You'll know what I'm working on and when I'll need something from you.</p></div></li>
+</ol>
+<figure class="quote"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote><p>His help didn’t stop after closing. Even after the deal was completed, he continued to check in, answer our questions, and guide us through the next steps.</p></blockquote><figcaption><b>Pavlo Fursyak</b> · Google review · <a href="/reviews/">Read the full review</a></figcaption></figure>
+</div>
+</div></section>
+
+<section class="rule"><div class="wrap section stack lg" id="paths">
+<div class="stack"><p class="chapter">Your next step</p><h2>What are you trying to do?</h2></div>
+<div class="grid g3">
+<a class="card" href="/buy/"><p class="label">Buy a home</p><h3>Know the price before you write the offer.</h3><p class="soft grow">Set your budget, compare towns, and understand the condition and price before you write an offer.</p><span class="arrow">How buying works</span></a>
+<a class="card" href="/sell/"><p class="label">Sell your home</p><h3>Know what you'll walk away with.</h3><p class="soft grow">Get a price range from recent sales, decide what's worth fixing, and see what you could walk away with.</p><span class="arrow">How selling works</span></a>
+<a class="card" href="/book/"><p class="label">Buy and sell together</p><h3>Plan both moves as one.</h3><p class="soft grow">Compare which move to make first and plan around financing, closing dates, and the risk of overlap.</p><span class="arrow">Plan it on a call</span></a>
+</div>
+<p>Looking at a duplex, apartment building, or commercial property? <a class="arrow" href="/commercial/">See how I work with investors</a></p>
+</div></section>
 
 <Experience lang="en" />
 
-<section class="rule"><div class="wrap section split">
-<div class="stack"><p class="chapter">The problem</p><h2>You do this a few times in your life. The other side does it every day.</h2></div>
-<div class="stack">
-<p class="lead">Buying or selling a home, or a building, is the biggest check most people ever write. The listing agent, the seller and the lender all do this weekly. It helps to have someone on your side who does too, and who checks the math.</p>
-<p>That's my job: find what a property is really worth, what it will really cost you, and how to get the deal done without surprises. Then I tell you plainly, even when the answer is "walk away."</p>
-</div>
-</div></section>
-
-<section class="rule"><div class="wrap section stack lg" id="help">
-<div class="stack"><p class="chapter">How I help</p><h2>What are you trying to do?</h2></div>
-<div class="grid g3">
-<a class="card" href="/buy/"><p class="label">Buying a home</p><h3>Find the right home and pay the right price.</h3><p class="soft grow">Comps, condition and disclosures checked before we write an offer. First home or fifth.</p><span class="arrow">How buying works</span></a>
-<a class="card" href="/sell/"><p class="label">Selling a home</p><h3>Sell it once, at the right price.</h3><p class="soft grow">A price built on real sales and a launch aimed at the first week, when the best offers come.</p><span class="arrow">How selling works</span></a>
-<a class="card" href="/commercial/"><p class="label">Investors and commercial</p><h3>Buildings that pencil out.</h3><p class="soft grow">Apartments, mixed use, retail, warehouses, churches and special use. Off-market deals and creative terms.</p><span class="arrow">Commercial work</span></a>
-</div>
-</div></section>
-
 <section class="rule" id="reviews"><div class="wrap section stack lg">
-<div class="stack"><p class="chapter">Proof</p><h2>From clients, after closing</h2></div>
+<div class="stack"><p class="chapter">From clients</p><h2>What clients say after closing</h2></div>
 <figure class="pull"><blockquote>“He was able to get our offer accepted within 2 days of the home going on market AND drop 15k from the asking price.”</blockquote><figcaption><b>Alena Golovchuk</b> · Google review</figcaption></figure>
 <ClosingPhotos photos={[3, 4, 5, 1]} lang="en" />
-<div class="grid g2">
-<figure class="quote"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote><p>His help didn’t stop after closing. Even after the deal was completed, he continued to check in, answer our questions, and guide us through the next steps.</p></blockquote><figcaption><b>Pavlo Fursyak</b> · Google review</figcaption></figure>
 <figure class="quote"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote><p>He is creative, knowledgeable and personable. He helped us find the most house for our money.</p></blockquote><figcaption><b>Heather Sinz</b> · Google review</figcaption></figure>
-</div>
 <a class="arrow" href="/reviews/">Read the full reviews</a>
-</div></section>
-
-<section class="rule"><div class="wrap section split">
-<div class="stack"><p class="chapter">How we'll work</p><h2>How we'd work together</h2><p class="soft">Same process whether you're buying a starter home or a fourplex.</p></div>
-<ol class="steps">
-<li><div><h3>A short call</h3><p>What you want, your timeline and your budget. No pressure and no paperwork.</p></div></li>
-<li><div><h3>A written plan</h3><p>Price range, towns or property types, and what a "yes" looks like, so we can move fast when it shows up.</p></div></li>
-<li><div><h3>The work</h3><p>Showings, pricing, offers and negotiation, with the numbers behind every recommendation.</p></div></li>
-<li><div><h3>Closing and after</h3><p>Inspection, appraisal and closing handled. I'm still your call for contractors and questions after.</p></div></li>
-</ol>
 </div></section>
 
 <section class="rule"><div class="wrap section split" id="about">
 <div><p class="chapter">Who I am</p><h2 style="margin-top:12px">About Nazar</h2><Picture src={aboutPhoto} alt="Nazar Orishchin smiling, seated" widths={[400, 640, 900]} sizes="(max-width: 900px) 92vw, 460px" formats={["avif", "webp"]} class="about-photo" loading="lazy" /></div>
 <div class="stack">
 <p>I was born in Ukraine and came to Minnesota when I was three, and <a href="/ukrainian-realtor-minnesota/">I work in Ukrainian too</a>. I earned a mechanical engineering degree and spent five years as an engineer in the semiconductor industry before going full time in real estate.</p>
-<p>That background shows up in how I work. I read the inspection report line by line, underwrite every investment deal, and give you the number straight. I'm handy too, so I can give you a realistic read on what a repair takes.</p>
+<p>That background shows up in how I work. I read the inspection report line by line, underwrite every investment deal, and give you the number straight, even when the answer is "walk away." I'm handy too, so I can give you a realistic read on what a repair takes.</p>
 <p>I work out of the RE/MAX Results office in Eden Prairie as part of Team Steady. Outside of work, I'm a husband and a dad.</p>
-<h3 style="margin-top:16px">Where I work most</h3>
-<ul class="towns"><li><a href="/chaska/">Chaska</a></li><li><a href="/chanhassen/">Chanhassen</a></li><li><a href="/victoria/">Victoria</a></li><li><a href="/eden-prairie/">Eden Prairie</a></li><li><a href="/hopkins/">Hopkins</a></li><li><a href="/savage/">Savage</a></li><li><a href="/shakopee/">Shakopee</a></li><li><a href="/burnsville/">Burnsville</a></li><li><a href="/prior-lake/">Prior Lake</a></li><li><a href="/plymouth/">Plymouth</a></li><li><a href="/maple-grove/">Maple Grove</a></li></ul>
-<p class="soft">Investment and commercial property anywhere in Minnesota.</p>
-<p><a class="arrow" href="/towns/">Compare home prices in all 11 towns</a></p>
 <p><a class="arrow" href="/about/">More about me</a></p>
 </div>
 </div></section>
 
+<Areas lang="en" />
+
 <section class="rule"><div class="wrap section stack lg">
 <div class="stack"><p class="chapter">Start here</p><h2>Not ready to call? Read these first.</h2><p class="soft">Plain guides written from deals I've worked.</p></div>
 <div class="grid g2"><PostCard slug="your-first-step-before-buying-a-home" lang="en" /><PostCard slug="cost-to-sell-a-house-in-minnesota" lang="en" /></div>
-<ul class="guide-list"><li><a href="/blog/how-to-win-a-multiple-offer-situation/">How to win a multiple-offer situation without overpaying</a></li><li><a href="/blog/which-investment-properties-make-sense/">Which investment properties make sense</a></li><li><a href="/blog/buying-a-duplex-and-living-in-one-unit/">Buying a duplex and living in one unit</a></li><li><a href="/blog/">All guides</a></li></ul>
+<ul class="guide-list"><li><a href="/blog/how-to-win-a-multiple-offer-situation/">How to win a multiple-offer situation without overpaying</a></li><li><a href="/blog/what-i-look-for-in-an-inspection-report/">What I look for in an inspection report</a></li><li><a href="/blog/selling-your-home-what-the-first-30-days-look-like/">Selling your home: what the first 30 days look like</a></li><li><a href="/blog/which-investment-properties-make-sense/">Which investment properties make sense</a></li><li><a href="/blog/">All guides</a></li></ul>
+<aside class="note-panel" id="note">
+<div class="stack"><p class="label">Newsletter</p><h3><Leaf size={22} class="leaf leaf-inline" />The Nazar Note</h3><p>Local market updates, practical real estate advice, and things worth checking out around the Twin Cities.</p></div>
+<a class="btn" href={NOTE} target="_blank" rel="noopener">Read or subscribe</a>
+</aside>
 </div></section>
 
-<Areas lang="en" />
-
-<section class="rule"><div class="wrap section split faq">
+<section class="rule"><div class="wrap section split faq" id="faq">
 <h2>Common questions</h2>
 <div>{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
 </div></section>
 
 <div id="contact"></div>
 <section class="band"><div class="wrap section tight band-grid">
-<div class="stack"><p class="label">Next step</p><h2>Start with a short call.</h2><p class="soft">Tell me what you're trying to do. You'll leave with a plan, whether or not we work together.</p></div>
+<div class="stack"><p class="label">Next step</p><h2>Start with a short call.</h2><p class="soft">In 15 minutes we'll cover your timing, the area you're looking at, and your budget, and agree on a next step. No pressure, and you'll leave with a plan whether or not we work together.</p></div>
 <div class="stack" style="align-items:flex-start"><a class="btn primary" href="/book/">Book a 15-min call</a>
 <a class="arrow light" href="mailto:Nazar@ts-re.com">Or email Nazar@ts-re.com</a></div>
 </div></section>
-
-
-<aside class="note-strip" id="note"><div class="wrap"><p><b><Leaf size={16} class="leaf leaf-inline" />The Nazar Note</b> · one short email every Friday on the west metro market. <a href="https://news.nazarmn.com/" target="_blank" rel="noopener">Subscribe</a></p></div></aside>
 </Base>

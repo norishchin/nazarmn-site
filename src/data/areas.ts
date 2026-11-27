@@ -1,9 +1,9 @@
-// "Where I work" directory. Cities with a town page link to it; the rest are listed so readers (and search engines)
-// know they're covered. Investment and commercial: anywhere in Minnesota.
+// "Where I work" directory: Nazar's usual residential area (west, southwest and south suburbs of Minneapolis,
+// with Waconia at the western edge). Cities with a town page link to it. Commercial and investment: anywhere in Minnesota.
+// Shown on the homepage and /towns/, with a "Find your city" filter.
 export const AREAS: { region: string; regionUk: string; cities: string[] }[] = [
-  { region: "Southwest metro", regionUk: "Південно-західні передмістя", cities: ["Eden Prairie", "Chanhassen", "Chaska", "Victoria", "Waconia", "Carver", "Cologne", "Mayer", "Norwood Young America"] },
-  { region: "West metro and Lake Minnetonka", regionUk: "Західні передмістя і Lake Minnetonka", cities: ["Hopkins", "Minnetonka", "Wayzata", "Excelsior", "Shorewood", "Deephaven", "Orono", "Mound", "Long Lake", "Medina", "St. Louis Park", "Edina", "Golden Valley"] },
-  { region: "Scott County and south of the river", regionUk: "Округ Скотт і на південь від річки", cities: ["Shakopee", "Savage", "Prior Lake", "Jordan", "Belle Plaine", "Burnsville", "Apple Valley", "Lakeville", "Eagan", "Bloomington", "Richfield"] },
-  { region: "Northwest metro", regionUk: "Північно-західні передмістя", cities: ["Plymouth", "Maple Grove", "Brooklyn Park", "Champlin", "Dayton", "Rogers", "Corcoran", "Osseo", "Hanover", "St. Michael", "Albertville", "Otsego"] },
-  { region: "Minneapolis and St. Paul", regionUk: "Міннеаполіс і Сент-Пол", cities: ["Minneapolis", "St. Paul"] },
+  { region: "Southwest suburbs", regionUk: "Південно-західні передмістя", cities: ["Eden Prairie", "Chanhassen", "Chaska", "Victoria", "Carver", "Waconia", "Cologne"] },
+  { region: "Lake Minnetonka area", regionUk: "Район Lake Minnetonka", cities: ["Minnetonka", "Excelsior", "Shorewood", "Deephaven", "Greenwood", "Tonka Bay", "Wayzata", "Orono", "Long Lake", "Spring Park", "Mound", "Minnetrista", "St. Bonifacius"] },
+  { region: "West and northwest suburbs", regionUk: "Західні та північно-західні передмістя", cities: ["Hopkins", "St. Louis Park", "Edina", "Plymouth", "Maple Grove"] },
+  { region: "South metro and Scott County", regionUk: "Південь метро і округ Скотт", cities: ["Shakopee", "Savage", "Prior Lake", "Credit River", "Jordan", "Burnsville", "Bloomington", "Lakeville", "Apple Valley", "Richfield"] },
 ];
