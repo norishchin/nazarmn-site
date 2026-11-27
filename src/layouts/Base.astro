@@ -18,9 +18,10 @@ interface Props {
   image?: string;
   jsonld?: object[];
   noindex?: boolean;
+  hideLang?: boolean;
   type?: "website" | "article";
 }
-const { title, description, lang = "en", active = "", image = "/images/share.jpg", jsonld = [], noindex = false, type = "website" } = Astro.props;
+const { hideLang = false, title, description, lang = "en", active = "", image = "/images/share.jpg", jsonld = [], noindex = false, type = "website" } = Astro.props;
 const path = Astro.url.pathname.endsWith("/") || Astro.url.pathname.endsWith(".html") ? Astro.url.pathname : Astro.url.pathname + "/";
 const t = UI[lang];
 const url = SITE + path;
@@ -75,21 +76,16 @@ const imageUrl = image.startsWith("http") ? image : SITE + image;
 <a class="skip" href="#main">{lang === "uk" ? "До змісту" : "Skip to content"}</a>
 <header class="site-header" id="site-header">
 <div class="wrap bar">
-<a class="wordmark" href={L(lang, "/")}><Leaf size={26} />Nazar Orishchin</a>
+<a class="wordmark" href={L(lang, "/")}><Leaf size={26} /><span class="wm"><span class="wm-name">Nazar Orishchin</span><span class="wm-sub">RE/MAX Results</span></span></a>
 <nav class="nav" aria-label="Main">
-  <div class="dd">
-    <button type="button" class={bsOn ? "on" : undefined} aria-haspopup="true">{t.bs}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-    <div class="dd-menu">
-      <a href={L(lang, "/buy/")} aria-current={cur("/buy/")}><b>{t.buy}</b><span>{t.buy_s}</span></a>
-      <a href={L(lang, "/sell/")} aria-current={cur("/sell/")}><b>{t.sell}</b><span>{t.sell_s}</span></a>
-    </div>
-  </div>
-  <a href={L(lang, "/commercial/")} aria-current={cur("/commercial/")}>{t.invest}</a>
+  <a href={L(lang, "/buy/")} aria-current={cur("/buy/")}>{lang === "uk" ? "Купівля" : "Buy"}</a>
+  <a href={L(lang, "/sell/")} aria-current={cur("/sell/")}>{lang === "uk" ? "Продаж" : "Sell"}</a>
+  <a href="/towns/" aria-current={cur("/towns/")}>{lang === "uk" ? "Міста" : "Areas"}</a>
   <a href={L(lang, "/blog/")} aria-current={cur("/blog/")}>{t.guides}</a>
   <a href={L(lang, "/about/")} aria-current={cur("/about/")}>{t.about}</a>
   <a class="out" href={SEARCH} target="_blank" rel="noopener">{t.search}</a>
   <a class="book" href="/book/">{t.book}</a>
-  <a class="lang" href={alt} hreflang={lang === "uk" ? "en" : "uk"} lang={lang === "uk" ? "en" : "uk"}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>{t.other}</a>
+  {!hideLang && <a class="lang" href={alt} hreflang={lang === "uk" ? "en" : "uk"} lang={lang === "uk" ? "en" : "uk"}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>{t.other}</a>}
 </nav>
 <details class="menu">
   <summary aria-label={t.menu}><span></span><span></span><span></span></summary>
@@ -97,6 +93,7 @@ const imageUrl = image.startsWith("http") ? image : SITE + image;
     <a class="book" href="/book/">{t.book}</a>
     <a href={L(lang, "/buy/")} aria-current={cur("/buy/")}>{lang === "uk" ? t.f_buy : "Buy"}</a>
     <a href={L(lang, "/sell/")} aria-current={cur("/sell/")}>{lang === "uk" ? t.f_sell : "Sell"}</a>
+    <a href="/towns/" aria-current={cur("/towns/")}>{lang === "uk" ? "Міста" : "Areas"}</a>
     <a href={L(lang, "/commercial/")} aria-current={cur("/commercial/")}>{t.invest}</a>
     <a href={L(lang, "/blog/")} aria-current={cur("/blog/")}>{t.guides}</a>
     <a href={L(lang, "/about/")} aria-current={cur("/about/")}>{t.about}</a>

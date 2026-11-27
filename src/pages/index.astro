@@ -7,7 +7,6 @@ import { Picture } from "astro:assets";
 import aboutPhoto from "../assets/photos/nazar-orishchin-about.jpg";
 import heroPhoto from "../assets/photos/nazar-orishchin.jpg";
 import { agentSchema, NOTE } from "../lib/site";
-import ProfileStrip from "../components/ProfileStrip.astro";
 import Experience from "../components/Experience.astro";
 import Areas from "../components/Areas.astro";
 const faqs = [
@@ -19,26 +18,25 @@ const faqs = [
 ];
 const jsonld = [agentSchema({ inLanguage: "en" }), { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 ---
-<Base title={"Nazar Orishchin | Realtor in the Minneapolis Suburbs, Ukrainian-Speaking"} description={"Nazar Orishchin, RE/MAX Results agent for the west, southwest and south suburbs of Minneapolis. Buy, sell or invest. English, Ukrainian and Russian."} lang="en" active="" jsonld={jsonld}>
+<Base title={"Nazar Orishchin | Realtor in the Minneapolis Suburbs, Ukrainian-Speaking"} description={"Nazar Orishchin, RE/MAX Results agent for the west, southwest and south suburbs of Minneapolis. Buy, sell or invest. English, Ukrainian and Russian."} lang="en" active="" hideLang jsonld={jsonld}>
 <div class="wrap hero" id="top">
 <div class="stack lg">
-<p class="label">Minnesota Real Estate · RE/MAX Results · Team Steady</p>
-<h1>A clearer way to buy or sell in Minnesota.</h1>
+<p class="kicker">Minnesota Real Estate</p>
+<h1 class="hero-h1">A clearer way to <span class="accent">buy or sell</span> in Minnesota.</h1>
 <p class="lead">I'm Nazar Orishchin with Team Steady at RE/MAX Results. I help buyers and sellers in the Minneapolis suburbs understand the price, weigh their options, and know what happens next.</p>
-<div class="cta"><a class="btn primary" href="/book/">Book a 15-min call</a><a class="arrow" href="https://nazarorishchin.teamsteadyrealestate.com/listing" target="_blank" rel="noopener">Search homes for sale</a><a class="arrow" href="#expect">See how I work</a></div>
+<div class="cta"><a class="btn primary" href="#expect">See how I work</a><a class="btn ghost" href="/book/">Book a 15-minute call</a></div>
+<p class="hero-langs"><a href="/uk/" hreflang="uk" lang="uk">Українською</a></p>
 </div>
-<div class="photo"><Picture src={heroPhoto} alt="Nazar Orishchin, real estate agent, in a gray blazer" widths={[400, 640, 900]} sizes="(max-width: 900px) 92vw, 460px" formats={["avif", "webp"]} fetchpriority="high" loading="eager" /></div>
+<figure class="photo hero-photo"><Picture src={heroPhoto} alt="Nazar Orishchin, real estate agent, in a gray blazer" widths={[400, 640, 900]} sizes="(max-width: 900px) 92vw, 460px" formats={["avif", "webp"]} fetchpriority="high" loading="eager" /><figcaption><b>Nazar Orishchin</b><span>RE/MAX Results · Team Steady</span></figcaption></figure>
 </div>
-
-<ProfileStrip lang="en" jumps={[["#expect", "How I work"], ["#paths", "Buy or sell"], ["#experience", "Experience"], ["#areas", "Where I work"], ["#contact", "Let's talk"]]} />
 
 <section class="rule" id="expect"><div class="wrap section split">
-<div class="stack"><p class="chapter">What to expect</p><h2>What should you expect from your real estate agent?</h2>
+<div class="stack"><p class="kicker">How I work</p><h2>What you can expect from your agent.</h2>
 <p class="lead">You should be able to ask a question, get a straight answer, and know why your agent is recommending a price, an offer, or a next step. Here's how that works when you work with me.</p>
 <p><b>You'll work directly with me, and I'm part of Team Steady at RE/MAX Results.</b></p>
 </div>
 <div class="stack lg">
-<ol class="steps">
+<ol class="steps plain">
 <li><div><h3>How do I know what's a fair price?</h3><p>If you're buying, I'll show you which recent sales I'm using to evaluate the price and how the home compares. If you're selling, we'll look at your price range, likely costs, and what you might take home.</p></div></li>
 <li><div><h3>What could change the plan?</h3><p>We'll talk through the things that can affect the decision, such as condition, inspection findings, timing, and offer terms. For a seller, that includes what is worth fixing before listing.</p></div></li>
 <li><div><h3>How will I know what happens next?</h3><p>We'll set a clear next step and talk through when you need to make a decision. You'll know what I'm working on and when I'll need something from you.</p></div></li>

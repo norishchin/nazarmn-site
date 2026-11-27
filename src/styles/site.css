@@ -451,3 +451,25 @@ a.card:hover .thumb{transform:scale(1.015)}
 .note-panel .btn{background:#f7f0e5;color:#0c3031}
 .note-panel .btn:hover{background:#fff;color:#0c3031}
 .note-panel .leaf-inline{color:#f7f0e5;vertical-align:-3px;margin-right:8px}
+
+/* ---- header wordmark: name with brokerage underneath ---- */
+.wm{display:flex;flex-direction:column;line-height:1.05}
+.wm-sub{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.01em;color:rgba(247,243,236,.8);margin-top:3px}
+@media (min-width:1180px){.bar > .wordmark{font-size:24px}.site-header.scrolled .bar > .wordmark{font-size:21px}}
+.site-header.scrolled .wm-sub{font-size:11px}
+
+/* ---- homepage hero ---- */
+.kicker{display:flex;align-items:center;gap:12px;font-size:13px;line-height:16px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--lake);margin:0}
+.kicker::before{content:"";width:22px;height:1px;background:currentColor;flex:none}
+.hero-h1{font-size:clamp(42px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em}
+.hero-h1 .accent{color:var(--lake)}
+.hero .cta{gap:12px 14px}
+.hero .btn.ghost{border-color:rgba(15,31,51,.45);background:transparent}
+.hero-langs{font-size:15px}
+.hero-langs a{color:var(--lake);text-underline-offset:4px}
+.hero-photo{position:relative;margin:0}
+.hero-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 24px 22px;border-radius:0 0 12px 12px;background:linear-gradient(to top,rgba(10,16,24,.82),rgba(10,16,24,0));color:#fff;display:flex;flex-direction:column;gap:2px}
+.hero-photo figcaption b{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.15}
+.hero-photo figcaption span{font-size:14px;color:rgba(255,255,255,.85)}
+.steps.plain li{grid-template-columns:minmax(0,1fr)}
+.steps.plain li::before{content:none}
