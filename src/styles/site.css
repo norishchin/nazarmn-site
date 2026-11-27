@@ -421,3 +421,10 @@ a.card:hover .thumb{transform:scale(1.015)}
 /* animated numbers keep the look of the number they sit in */
 .countup{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none}
 .exp-grid b .countup{font-size:inherit}
+
+/* The Nazar Note oak leaf mark */
+.wordmark{display:inline-flex;align-items:center;gap:9px}
+.wordmark .leaf{flex:none}
+.site-footer .wordmark{display:flex}
+.leaf-inline{display:inline-block;vertical-align:-2px;margin-right:6px}
+.note-strip .leaf-inline{color:var(--ink)}

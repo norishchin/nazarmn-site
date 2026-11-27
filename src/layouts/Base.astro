@@ -7,6 +7,7 @@ import "../styles/site.css";
 import frauncesLatin from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
 import interLatin from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
 import { getCollection } from "astro:content";
+import Leaf from "../components/Leaf.astro";
 import { ANALYTICS_TOKEN, SITE, SEARCH, TEAM_STEADY, NOTE, EMAIL, OFFICE, SOCIAL, UI, L, ukPath, type Lang } from "../lib/site";
 
 interface Props {
@@ -74,7 +75,7 @@ const imageUrl = image.startsWith("http") ? image : SITE + image;
 <a class="skip" href="#main">{lang === "uk" ? "До змісту" : "Skip to content"}</a>
 <header class="site-header" id="site-header">
 <div class="wrap bar">
-<a class="wordmark" href={L(lang, "/")}>Nazar Orishchin</a>
+<a class="wordmark" href={L(lang, "/")}><Leaf size={26} />Nazar Orishchin</a>
 <nav class="nav" aria-label="Main">
   <div class="dd">
     <button type="button" class={bsOn ? "on" : undefined} aria-haspopup="true">{t.bs}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
@@ -112,7 +113,7 @@ const imageUrl = image.startsWith("http") ? image : SITE + image;
 <footer class="site-footer">
 <div class="wrap">
 <div>
-<a class="wordmark" href={L(lang, "/")}>Nazar Orishchin</a>
+<a class="wordmark" href={L(lang, "/")}><Leaf size={26} />Nazar Orishchin</a>
 <p>{t.f_lic}</p>
 <p>{OFFICE.street}, {OFFICE.city}, {OFFICE.region} {OFFICE.zip}</p>
 <p><a href={`mailto:${EMAIL}`} style="display:inline">{EMAIL}</a></p>
@@ -125,7 +126,7 @@ const imageUrl = image.startsWith("http") ? image : SITE + image;
 </div>
 <div>
 <h2 class="f-head">{t.f_else}</h2>
-<a href={TEAM_STEADY}>{t.f_ts}</a><a href={NOTE}>The Nazar Note</a><a href={SOCIAL.facebook}>Facebook</a><a href={SOCIAL.instagram}>Instagram</a><a href={SOCIAL.linkedin}>LinkedIn</a>
+<a href={TEAM_STEADY}>{t.f_ts}</a><a href={NOTE}><Leaf size={14} class="leaf leaf-inline" />The Nazar Note</a><a href={SOCIAL.facebook}>Facebook</a><a href={SOCIAL.instagram}>Instagram</a><a href={SOCIAL.linkedin}>LinkedIn</a>
 </div>
 </div>
 </footer>

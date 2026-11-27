@@ -1,4 +1,5 @@
 ---
+import Leaf from "../components/Leaf.astro";
 import ClosingPhotos from "../components/ClosingPhotos.astro";
 import Base from "../layouts/Base.astro";
 import PostCard from "../components/PostCard.astro";
@@ -101,5 +102,5 @@ const jsonld = [agentSchema({ inLanguage: "en" }), { "@context": "https://schema
 </div></section>
 
 
-<aside class="note-strip" id="note"><div class="wrap"><p><b>The Nazar Note</b> · one short email every Friday on the west metro market. <a href="https://news.nazarmn.com/" target="_blank" rel="noopener">Subscribe</a></p></div></aside>
+<aside class="note-strip" id="note"><div class="wrap"><p><b><Leaf size={16} class="leaf leaf-inline" />The Nazar Note</b> · one short email every Friday on the west metro market. <a href="https://news.nazarmn.com/" target="_blank" rel="noopener">Subscribe</a></p></div></aside>
 </Base>
