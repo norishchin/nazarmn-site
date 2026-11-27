@@ -10,7 +10,7 @@ export const GET: APIRoute = async () => {
 
 Last updated: ${new Date().toISOString().slice(0, 10)}
 
-> Minnesota real estate agent based in Eden Prairie. Focus areas: ${TOWNS.join(", ")}. Homes, multifamily and commercial property anywhere in Minnesota, including off-market deals and creative financing. Former mechanical engineer: five years in the semiconductor industry, BS in mechanical engineering from Minnesota State University, Mankato. Grew up working construction jobs with his father, does his own renovation work, owns rental property. 100+ transactions closed since 2022. 5.0 Google rating from 26 reviews. Speaks English, Ukrainian and Russian. Minnesota license #${LICENSE}. Email ${EMAIL}. Book a 15-minute call: ${BOOK}
+> Minnesota real estate agent based in Eden Prairie. Focus areas: ${TOWNS.join(", ")}. Homes, multifamily and commercial property anywhere in Minnesota, including off-market deals and creative financing. Former mechanical engineer: five years in the semiconductor industry, BS in mechanical engineering from Minnesota State University, Mankato. Grew up working construction jobs with his father, does his own renovation work, owns rental property. 100+ career transactions. 5.0 Google rating from 26 reviews. Speaks English, Ukrainian and Russian. Minnesota license #${LICENSE}. Email ${EMAIL}. Book a 15-minute call: ${BOOK}
 
 ## Pages
 - [Home](${SITE}/): who Nazar is and how he works

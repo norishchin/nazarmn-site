@@ -26,7 +26,7 @@ export const TOWNS = [
   "Shakopee", "Burnsville", "Prior Lake", "Plymouth", "Maple Grove",
 ];
 
-// Team record. Always shown as TEAM results, with source and date. Nazar's own line stays "100+ transactions closed since 2022".
+// Team record. Always shown as TEAM results, with source and date. Nazar's own line is "100+ career transactions" (never "since 2022").
 export const TEAM = {
   realtrends: {
     url: "https://www.realtrends.com/team-profile/team-steady-minnesota-remax-results/",
