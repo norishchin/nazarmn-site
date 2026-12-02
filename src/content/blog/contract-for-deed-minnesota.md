@@ -6,8 +6,8 @@ answer: "A contract for deed is seller financing: the buyer pays the seller mont
 order: 6
 date: 2026-11-13
 category: "Investing"
-thumbnail: /images/thumbs/contract-for-deed-minnesota.png
-thumbnailAlt: "Illustration of a signed contract with a house on it"
+thumbnail: /images/thumbs/contract-for-deed-minnesota.jpg
+thumbnailAlt: "A hand signing a contract with a navy pen"
 ---
 A contract for deed is seller financing. The buyer makes payments to the seller, not to a bank, and gets the deed once the contract is paid off. I use it in the right situations for homes, small apartment buildings, and commercial property.
 

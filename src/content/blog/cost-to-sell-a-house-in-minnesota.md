@@ -5,8 +5,8 @@ teaser: "The sale price isn't what lands in your account. Here's every cost betw
 answer: "Selling a home in Minnesota usually costs the agent commission you negotiate, the state deed tax (0.33% of the price, 0.34% in Hennepin and Ramsey counties), title and closing fees, your mortgage payoff, prorated property taxes, and any repairs or credits you agree to after the inspection."
 date: 2026-11-18
 category: "Selling"
-thumbnail: /images/thumbs/cost-to-sell-a-house-in-minnesota.png
-thumbnailAlt: "Illustration of a receipt next to a house"
+thumbnail: /images/thumbs/cost-to-sell-a-house-in-minnesota.jpg
+thumbnailAlt: "A calculator, receipts and a cost sheet laid out on a desk"
 ---
 Most sellers know the price they want. Fewer know what's left after closing. Here is what comes out of the sale, in roughly the order you'll see it on the settlement statement.
 

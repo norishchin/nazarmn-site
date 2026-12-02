@@ -5,8 +5,8 @@ teaser: "Live in one unit, rent the others, and let the tenants cover part of th
 answer: "If you live in one unit, you can buy a 2 to 4 unit home with an owner-occupant loan: FHA allows as little as 3.5% down, some conventional loans 5%, and eligible veterans can use VA with no down payment. The rent from the other units lowers what you pay to live there. Check the real expenses before you buy."
 date: 2026-11-17
 category: "Investing"
-thumbnail: /images/thumbs/buying-a-duplex-and-living-in-one-unit.png
-thumbnailAlt: "Illustration of a two-unit house with a key"
+thumbnail: /images/thumbs/buying-a-duplex-and-living-in-one-unit.jpg
+thumbnailAlt: "A side-by-side duplex with two front doors and two walkways"
 ---
 Living in one unit of a duplex, triplex or fourplex while renting the others is one of the best ways to start investing. You get a home and a rental in one purchase, and you can use a loan built for owner-occupants instead of an investor loan.
 

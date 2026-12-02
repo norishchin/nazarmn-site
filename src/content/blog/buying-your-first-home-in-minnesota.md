@@ -6,8 +6,8 @@ answer: "Buying a home in Minnesota runs in seven stages: getting ready, seeing 
 order: 2
 date: 2026-11-16
 category: "Start here"
-thumbnail: /images/thumbs/buying-your-first-home-in-minnesota.png
-thumbnailAlt: "Illustration of a house key on a ring"
+thumbnail: /images/thumbs/buying-your-first-home-in-minnesota.jpg
+thumbnailAlt: "House keys on a wooden tray beside an open navy front door"
 ---
 People tell me the hardest part of buying a house is not knowing what comes next. So here is the whole thing, in order. Every deal is a little different, but the shape is always the same.
 

@@ -6,8 +6,8 @@ answer: "Before you look at houses, write down why and when you're moving, pick 
 order: 1
 date: 2026-11-16
 category: "Start here"
-thumbnail: /images/thumbs/your-first-step-before-buying-a-home.png
-thumbnailAlt: "Illustration of a notepad with a checklist and a pencil"
+thumbnail: /images/thumbs/your-first-step-before-buying-a-home.jpg
+thumbnailAlt: "An open planner with a checklist, a pencil and a calculator"
 ---
 Almost everyone starts the same way: scrolling listings at night, saving a few favorites, maybe going to an open house. It's fun, and it's backwards. You fall for houses before you know what you can buy, and the first real conversation about money happens after your heart is already set.
 

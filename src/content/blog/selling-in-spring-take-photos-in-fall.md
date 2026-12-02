@@ -6,8 +6,8 @@ answer: "If you plan to list in March or April, take the exterior photos the Sep
 order: 8
 date: 2026-11-13
 category: "Selling"
-thumbnail: /images/thumbs/selling-in-spring-take-photos-in-fall.png
-thumbnailAlt: "Illustration of a camera and an autumn leaf"
+thumbnail: /images/thumbs/selling-in-spring-take-photos-in-fall.jpg
+thumbnailAlt: "A camera on a tripod photographing a house in fall color"
 ---
 The busiest listing season in Minnesota starts while the yard still looks its worst. Snow is melting, the grass is brown, and the trees are bare. Buyers scroll past photos like that.
 

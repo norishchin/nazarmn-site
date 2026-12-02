@@ -6,8 +6,8 @@ answer: "Sort every item into three piles: safety and structure, systems near th
 order: 5
 date: 2026-11-13
 category: "Buying"
-thumbnail: /images/thumbs/what-i-look-for-in-an-inspection-report.png
-thumbnailAlt: "Illustration of a house under a magnifying glass"
+thumbnail: /images/thumbs/what-i-look-for-in-an-inspection-report.jpg
+thumbnailAlt: "A home inspector checking basement ductwork with a flashlight"
 ---
 I spent about five years as an engineer before I sold houses. The habit that carried over is simple: read the whole document, then sort it. An inspection report is long because inspectors write down everything they see. Long does not mean bad.
 

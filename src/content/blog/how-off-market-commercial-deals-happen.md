@@ -6,8 +6,8 @@ answer: "Most off-market deals start with research and a phone call to the owner
 order: 7
 date: 2026-11-13
 category: "Investing"
-thumbnail: /images/thumbs/how-off-market-commercial-deals-happen.png
-thumbnailAlt: "Illustration of a phone next to a commercial storefront"
+thumbnail: /images/thumbs/how-off-market-commercial-deals-happen.jpg
+thumbnailAlt: "A brick corner storefront with a navy awning on a small-town street"
 ---
 Many apartment buildings, strip centers, and warehouses in Minnesota sell without ever being listed. The owner gets a call, has a conversation, and a deal comes together quietly. Here is what that looks like from the inside.
 

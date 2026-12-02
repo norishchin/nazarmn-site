@@ -1,8 +1,9 @@
-// Makes blog thumbnails in one house style: a color for the topic and a simple line drawing for the post.
+// Makes blog thumbnails. A post with a photo in src/assets/blog-photos/<slug>.jpg uses the photo;
+// any other post gets the house-style drawing: a color for the topic and a simple line drawing.
 // Run: node scripts/make-thumbs.mjs
 // New post? Add its file name to THUMBS below with one of the drawings in ICONS (or add a drawing), then run this.
 import sharp from "sharp";
-import { readFileSync, readdirSync, mkdirSync } from "node:fs";
+import { readFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
 
 const OUT = "public/images/thumbs";
 const COLORS = { "Start here": "#1b6a85", Buying: "#0f1f33", Selling: "#7a4b32", Investing: "#24524a", Guide: "#3d4a5c" };
@@ -67,6 +68,15 @@ mkdirSync(OUT, { recursive: true });
 const files = readdirSync("src/content/blog").filter((f) => f.endsWith(".md"));
 for (const f of files) {
   const slug = f.replace(/\.md$/, "");
+  const photo = `src/assets/blog-photos/${slug}.jpg`;
+  if (existsSync(photo)) {
+    const img = sharp(photo).resize(1200, 630, { fit: "cover", position: "attention" });
+    await img.clone().jpeg({ quality: 82, progressive: true, mozjpeg: true }).toFile(`${OUT}/${slug}.jpg`);
+    await img.clone().webp({ quality: 78 }).toFile(`${OUT}/${slug}-1200.webp`);
+    await img.clone().resize(600).webp({ quality: 76 }).toFile(`${OUT}/${slug}-600.webp`);
+    console.log("photo thumbnail", slug);
+    continue;
+  }
   const icon = THUMBS[slug];
   if (!icon) { console.warn(`No drawing set for ${slug}. Add it to THUMBS.`); continue; }
   const category = readFileSync(`src/content/blog/${f}`, "utf8").match(/^category:\s*"?([^"\n]+)"?/m)?.[1];

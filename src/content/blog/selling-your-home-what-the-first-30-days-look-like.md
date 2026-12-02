@@ -6,8 +6,8 @@ answer: "Most of a sale is decided in the month before listing. Week 1: price it
 order: 3
 date: 2026-11-16
 category: "Start here"
-thumbnail: /images/thumbs/selling-your-home-what-the-first-30-days-look-like.png
-thumbnailAlt: "Illustration of a calendar page with four weeks marked"
+thumbnail: /images/thumbs/selling-your-home-what-the-first-30-days-look-like.jpg
+thumbnailAlt: "A bright, staged living room with a lake view, ready for buyers"
 ---
 Most of a sale is decided before the first showing. A house that launches at the right price, clean and well photographed, gets the most attention in its first week, which is when the best offers come. A house that launches wrong spends weeks being discounted. Here is how I run the month before.
 

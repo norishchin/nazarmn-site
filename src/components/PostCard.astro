@@ -10,7 +10,7 @@ const d = lang === "uk" && p.uk ? p.uk.data : p.data;
 const mins = lang === "uk" && p.uk ? p.uk.mins : p.mins;
 const href = lang === "uk" && p.uk ? `/uk/blog/${slug}/` : `/blog/${slug}/`;
 const cat = lang === "uk" ? CAT_UK[p.data.category] : p.data.category;
-const small = p.data.thumbnail.replace(/\.png$/, "-600.webp");
+const small = p.data.thumbnail.replace(/\.(png|jpg)$/, "-600.webp");
 ---
 <a class="card post-card" href={href}>
   {thumb && <img class="thumb" src={small} alt={p.data.thumbnailAlt} width="600" height="315" loading="lazy" decoding="async" />}

@@ -5,8 +5,8 @@ teaser: "The highest price doesn't always win. Here's what sellers actually comp
 answer: "Sellers compare more than price: financing strength, earnest money, inspection terms, how you handle a low appraisal, and the closing date. Make your offer clean and certain, set your top price before you write it, and don't give up protections you can't afford to lose."
 date: 2026-11-18
 category: "Buying"
-thumbnail: /images/thumbs/how-to-win-a-multiple-offer-situation.png
-thumbnailAlt: "Illustration of three stacked offers with the top one checked"
+thumbnail: /images/thumbs/how-to-win-a-multiple-offer-situation.jpg
+thumbnailAlt: "Three offer folders fanned out on an oak desk"
 ---
 When a good house gets several offers, the seller isn't just picking the biggest number. They're picking the offer most likely to close, on time, without surprises. Here's how to be that offer.
 

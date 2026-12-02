@@ -6,8 +6,8 @@ answer: "A rental makes sense when the rent covers every real cost (vacancy, rep
 order: 4
 date: 2026-11-16
 category: "Investing"
-thumbnail: /images/thumbs/which-investment-properties-make-sense.png
-thumbnailAlt: "Illustration of a small apartment building next to a rising bar chart"
+thumbnail: /images/thumbs/which-investment-properties-make-sense.jpg
+thumbnailAlt: "A two-story brick apartment building under shade trees"
 ---
 I get sent a lot of "great deals." Most of them are great for the seller. The difference between a property that builds wealth and one that drains it usually comes down to a few honest numbers that the listing doesn't show you.
 

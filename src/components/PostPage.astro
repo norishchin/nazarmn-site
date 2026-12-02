@@ -40,7 +40,7 @@ const jsonld = [{
 <p class="post-meta" style="margin-top:20px">{cat}{post.data.town && ` · ${post.data.town}`} · <time datetime={post.data.date.toISOString().slice(0, 10)}>{fmtDate(post.data.date, lang)}</time> · {mins} {t.mins}</p>
 <h1>{d.title}</h1>
 <p class="lead">{d.teaser}</p>
-<img class="hero-thumb" src={post.data.thumbnail.replace(/\.png$/, "-1200.webp")} alt={post.data.thumbnailAlt} width="1200" height="630" fetchpriority="high" />
+<img class="hero-thumb" src={post.data.thumbnail.replace(/\.(png|jpg)$/, "-1200.webp")} alt={post.data.thumbnailAlt} width="1200" height="630" fetchpriority="high" />
 {d.answer && <div class="answer"><p class="label">{t.short}</p><p>{d.answer}</p></div>}
 <Content />
 <div class="byline"><Image src={aboutPhoto} alt="Nazar Orishchin" width={64} height={96} loading="lazy" /><p><b>{lang === "uk" ? "Назар Оріщин" : "Nazar Orishchin"}</b><br>{t.byline} <a href={lang === "uk" ? "/uk/about/" : "/about/"}>{lang === "uk" ? "Про мене" : "About me"}</a></p></div>

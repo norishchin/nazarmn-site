@@ -18,7 +18,7 @@ Then open http://localhost:4321.
 1. Copy any file in `src/content/blog/` and rename it. The file name becomes the web address (`my-post.md` → `/blog/my-post/`).
 2. Fill in the top section (title, description under 160 characters, teaser, short answer, date, category, thumbnail).
 3. Write the post in plain Markdown below it. End with one call to action.
-4. Add a thumbnail: put the file name in `THUMBS` in `scripts/make-thumbs.mjs`, pick a drawing, and run `node scripts/make-thumbs.mjs`.
+4. Add a thumbnail: save a photo as `src/assets/blog-photos/<file name>.jpg` (wide, about 1.9 to 1, at least 1200px) and set `thumbnail: /images/thumbs/<file name>.jpg`. No photo yet? Put the file name in `THUMBS` in `scripts/make-thumbs.mjs` and pick a drawing. Then run `node scripts/make-thumbs.mjs`.
 5. Optional Ukrainian version: same file name in `src/content/blog-uk/`.
 
 **Change a fact everywhere** (email, license, booking link, towns): `src/lib/site.ts`.

@@ -11,7 +11,7 @@ const post = z.object({
   updated: z.coerce.date().optional(),
   category: z.enum(["Start here", "Buying", "Selling", "Investing", "Guide"]),
   town: z.string().optional(), // city or area tag, when the post is about one place
-  thumbnail: z.string(), // /images/thumbs/<slug>.png
+  thumbnail: z.string(), // /images/thumbs/<slug>.jpg (photo) or .png (drawing)
   thumbnailAlt: z.string(),
   order: z.number().optional(), // lower shows first on the Guides page; new posts can leave it out
   draft: z.boolean().default(false),
