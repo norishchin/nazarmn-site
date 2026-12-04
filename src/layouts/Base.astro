@@ -131,7 +131,8 @@ const imageUrl = image.startsWith("http") ? image : SITE + image;
 <script is:inline>
 (function(){var h=document.getElementById("site-header");var f=function(){h.classList.toggle("scrolled",window.scrollY>24)};f();addEventListener("scroll",f,{passive:true});
 if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-var els=document.querySelectorAll("main .section h2, main .section .lead, main .section .chapter, main .card, main .quote, main .pull, main .steps li, main .stat, main .about-photo, main .towns, main .tags, main .faq details, main .band-grid > *, main .article > *, main .page-hero > *, main .page-hero .photo");
+var els=document.querySelectorAll("main .section h2, main .section .lead, main .section .chapter, main .card, main .quote, main .pull, main .steps li, main .stat, main .about-photo, main .towns, main .tags, main .faq details, main .band-grid > *, main .article > *");
+// The top-of-page hero (.page-hero) is left out on purpose: fading it in hid the headline and short answer for up to ~1s and made Largest Contentful Paint slow.
 document.documentElement.classList.add("js-reveal");
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(function(){t.style.transitionDelay="";},1200);}});},{rootMargin:"0px 0px -6% 0px"});
 els.forEach(function(el){el.classList.add("reveal");var i=Array.prototype.indexOf.call(el.parentElement.children,el);el.style.transitionDelay=Math.min(i,5)*80+"ms";io.observe(el);});})();
