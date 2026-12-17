@@ -50,6 +50,9 @@ const THUMBS = {
   "buying-a-duplex-and-living-in-one-unit": "duplex",
   "cost-to-sell-a-house-in-minnesota": "receipt",
   "how-to-win-a-multiple-offer-situation": "offers",
+  "minnesota-property-tax-2027-what-to-do": "calendar",
+  "buy-now-or-wait-for-lower-rates": "key",
+  "buying-a-home-in-minnesota-new-to-the-us": "checklist",
 };
 
 function svg(category, icon) {
