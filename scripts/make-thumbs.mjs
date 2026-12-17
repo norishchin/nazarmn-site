@@ -50,6 +50,7 @@ const THUMBS = {
   "buying-a-duplex-and-living-in-one-unit": "duplex",
   "cost-to-sell-a-house-in-minnesota": "receipt",
   "how-to-win-a-multiple-offer-situation": "offers",
+  "minnesota-hoa-bill-of-rights-2027": "contract",
 };
 
 function svg(category, icon) {
