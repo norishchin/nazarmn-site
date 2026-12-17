@@ -29,4 +29,16 @@ export const collections = {
       answer: z.string().optional(),
     }),
   }),
+  // Ukrainian copies of The Nazar Note. File name is the URL: src/content/note-uk/issue-7.md -> /uk/note/issue-7/
+  noteUk: defineCollection({
+    loader: glob({ pattern: "*.md", base: "./src/content/note-uk" }),
+    schema: z.object({
+      title: z.string(),
+      description: z.string().max(160, "Meta description must be under 160 characters"),
+      issue: z.number(),
+      date: z.coerce.date(),
+      en: z.string().url(), // the English issue on beehiiv
+      draft: z.boolean().default(false),
+    }),
+  }),
 };

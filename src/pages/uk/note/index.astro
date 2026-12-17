@@ -1,0 +1,16 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { NOTE, fmtDate } from "../../../lib/site";
+const notes = (await getCollection("noteUk", (n) => !n.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<Base title="Нотатка Назара: The Nazar Note українською | Назар Оріщин" description="Український переклад щотижневого листа The Nazar Note: ринок нерухомості західних передмість Twin Cities, ідеї на вихідні і місцеві новини." lang="uk" active="/blog/" altHref={NOTE}>
+<article class="article">
+<h1>Нотатка Назара</h1>
+<p class="lead">Щоп'ятниці я надсилаю короткий лист про ринок і життя в західних передмістях. Тут той самий випуск українською. Англійською він називається The Nazar Note.</p>
+<ul>
+{notes.map((n) => <li><a href={`/uk/note/${n.id}/`}>Випуск №{n.data.issue}: {n.data.title}</a> · {fmtDate(n.data.date, "uk")}</li>)}
+</ul>
+<p><a class="btn primary" href={NOTE} target="_blank" rel="noopener">Підписатися</a></p>
+</article>
+</Base>
