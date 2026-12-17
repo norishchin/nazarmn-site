@@ -12,7 +12,7 @@ This is the question I hear most right now. The honest answer is that nobody kno
 
 ## Where rates are
 
-On December 10, 2026, Freddie Mac's survey had the average 30-year fixed rate at 7.23%, up from 6.22% a year earlier ([Freddie Mac](https://www.freddiemac.com/pmms)). Your own rate depends on your credit, down payment and loan type.
+On December 17, 2026, Freddie Mac's survey had the average 30-year fixed rate at 7.15%, up from 6.21% a year earlier ([Freddie Mac](https://www.freddiemac.com/pmms)). Your own rate depends on your credit, down payment and loan type.
 
 ## A side-by-side example
 
@@ -20,12 +20,12 @@ Principal and interest only, 30-year fixed, 10% down. Taxes, insurance and any H
 
 | Scenario | Price | Rate | Monthly principal and interest |
 | --- | --- | --- | --- |
-| Buy now | $400,000 | 7.23% | $2,451 |
-| Rates drop 1 point, price the same | $400,000 | 6.23% | $2,212 |
-| Rates drop 1 point, price up 3% | $412,000 | 6.23% | $2,278 |
-| Rates stay, price up 3% | $412,000 | 7.23% | $2,524 |
+| Buy now | $400,000 | 7.15% | $2,431 |
+| Rates drop 1 point, price the same | $400,000 | 6.15% | $2,193 |
+| Rates drop 1 point, price up 3% | $412,000 | 6.15% | $2,259 |
+| Rates stay, price up 3% | $412,000 | 7.15% | $2,504 |
 
-A one point drop saves about $240 a month at the same price. If prices rise 3% while you wait, about $70 of that is gone. If rates don't move and prices rise, waiting costs you.
+A one point drop saves about $240 a month at the same price. If prices rise 3% while you wait, about $65 of that is gone. If rates don't move and prices rise, waiting costs you.
 
 ## Questions that decide it
 
