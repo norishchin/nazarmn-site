@@ -516,3 +516,4 @@ a.photo-card:hover .card-img img{transform:scale(1.04)}
 .lang-m:hover{color:#fff;background:rgba(220,235,239,.08)}
 }
 html[lang=uk] .hero-h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.02em}
+.note-uk img{display:block;max-width:min(100%,480px);height:auto;margin:20px 0}
