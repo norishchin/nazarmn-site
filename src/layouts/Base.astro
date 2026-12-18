@@ -20,8 +20,9 @@ interface Props {
   noindex?: boolean;
   hideLang?: boolean;
   type?: "website" | "article";
+  altHref?: string; // language switch target when the page has no twin on this site (e.g. a newsletter issue on beehiiv)
 }
-const { hideLang = false, title, description, lang = "en", active = "", image = "/images/share.jpg", jsonld = [], noindex = false, type = "website" } = Astro.props;
+const { hideLang = false, title, description, lang = "en", active = "", image = "/images/share.jpg", jsonld = [], noindex = false, type = "website", altHref } = Astro.props;
 const path = Astro.url.pathname.endsWith("/") || Astro.url.pathname.endsWith(".html") ? Astro.url.pathname : Astro.url.pathname + "/";
 const t = UI[lang];
 const url = SITE + path;
@@ -29,8 +30,8 @@ const url = SITE + path;
 const ukSlugs = new Set((await getCollection("blogUk")).map((p) => p.id));
 const enPath = lang === "uk" ? path.slice(3) || "/" : path;
 const ukTwin = lang === "uk" ? path : ukPath(path, ukSlugs);
-const alt = lang === "uk" ? enPath : ukTwin ?? "/uk/";
-const showHreflang = !noindex && !!ukTwin;
+const alt = altHref ?? (lang === "uk" ? enPath : ukTwin ?? "/uk/");
+const showHreflang = !noindex && !!ukTwin && !altHref;
 const cur = (u: string) => (u === active ? "page" : undefined);
 const bsOn = active === "/buy/" || active === "/sell/";
 const imageUrl = image.startsWith("http") ? image : SITE + image;

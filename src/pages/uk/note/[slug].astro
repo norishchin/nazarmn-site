@@ -1,0 +1,39 @@
+---
+// Ukrainian copy of one Nazar Note issue. The English original lives on beehiiv (news.nazarmn.com).
+import Base from "../../../layouts/Base.astro";
+import Leaf from "../../../components/Leaf.astro";
+import { getCollection, render } from "astro:content";
+import { SITE, NOTE, fmtDate, readMins } from "../../../lib/site";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("noteUk", (n) => !n.data.draft);
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const d = note.data;
+const { Content } = await render(note);
+const mins = readMins(note.body ?? "");
+const url = `${SITE}/uk/note/${note.id}/`;
+const jsonld = [{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  headline: d.title,
+  description: d.description,
+  inLanguage: "uk",
+  datePublished: d.date.toISOString().slice(0, 10),
+  author: { "@type": "Person", name: "Nazar Orishchin", url: SITE + "/uk/about/" },
+  publisher: { "@id": SITE + "/#agent" },
+  mainEntityOfPage: url,
+  isPartOf: { "@type": "Periodical", name: "The Nazar Note", alternateName: "Нотатка Назара", url: NOTE },
+}];
+---
+<Base title={`${d.title} | Нотатка Назара`} description={d.description} lang="uk" active="/blog/" jsonld={jsonld} type="article" altHref={d.en}>
+<article class="article note-uk">
+<p style="margin:0"><a class="btn ghost" href={d.en} hreflang="en" lang="en">Read in English</a></p>
+<p class="post-meta" style="margin-top:24px"><Leaf size={14} class="leaf leaf-inline" />Нотатка Назара · Випуск №{d.issue} · <time datetime={d.date.toISOString().slice(0, 10)}>{fmtDate(d.date, "uk")}</time> · {mins} хв читання</p>
+<h1>{d.title}</h1>
+<Content />
+<div class="cta" style="margin-top:32px"><a class="btn primary" href="/book/">Запишіться на 15-хвилинну розмову</a></div>
+<p style="margin-top:24px"><a href={NOTE} target="_blank" rel="noopener">Підписатися на The Nazar Note (англійською)</a> · <a href="/uk/note/">Усі випуски українською</a></p>
+</article>
+</Base>
