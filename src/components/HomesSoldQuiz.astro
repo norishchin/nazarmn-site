@@ -1,0 +1,72 @@
+---
+// Answer page for the quiz in The Nazar Note, Issue No. 8. Readers land here after they vote.
+import Base from "../layouts/Base.astro";
+import { NOTE, type Lang } from "../lib/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const uk = lang === "uk";
+
+// Houses, townhomes and condos closed Jan 1 to Dec 17 of each year. NorthstarMLS, pulled Dec 17, 2026.
+const ROWS: [name: string, y2026: number, y2025: number][] = [
+  ["Maple Grove", 1041, 1151], ["Plymouth", 1018, 1034], ["Eden Prairie", 753, 732], ["Burnsville", 682, 622],
+  ["Shakopee", 638, 645], ["Prior Lake", 393, 393], ["Chaska", 376, 427], ["Chanhassen", 357, 338],
+  ["Savage", 352, 371], ["Victoria", 240, 263], ["Hopkins", 146, 162],
+];
+const n = (x: number) => (uk ? x.toLocaleString("en-US").replace(",", " ") : x.toLocaleString("en-US"));
+const change = (a: number, b: number) =>
+  a === b ? (uk ? "без змін" : "no change") : a > b ? (uk ? `на ${a - b} більше` : `up ${a - b}`) : (uk ? `на ${b - a} менше` : `down ${b - a}`);
+const slug = (s: string) => `/${s.toLowerCase().replace(" ", "-")}/`;
+const total = ROWS.reduce((sum, r) => sum + r[1], 0);
+
+const t = uk ? {
+  title: "Де продали найбільше будинків у 2026 році? | Назар Оріщин",
+  desc: "Відповідь на вікторину з Нотатки Назара: скільки будинків продали у 2026 році в 11 містах на заході і півдні Twin Cities.",
+  label: "Відповідь на вікторину", h1: "Maple Grove, з мінімальною перевагою",
+  lead: `Цього року там продали ${n(1041)} будинок, лише на 23 більше, ніж у Plymouth. Якщо ви вгадали, вітаю.`,
+  second: "Найбільше зростання у Burnsville: на 60 продажів більше, ніж за той самий період 2025 року.",
+  h2: "А як ваше місто?", hint: "Натисніть на місто, щоб побачити ціни і деталі (англійською).",
+  city: "Місто", sold: "Продано у 2026", vs: "До 2025", all: "Усі 11 міст",
+  src: "Будинки, таунхоуси і кондо, продані з 1 січня до 17 грудня кожного року. Джерело: NorthstarMLS, дані від 17 грудня 2026 року.",
+  nextH: "Цікаво, скільки коштує ваш будинок?", nextP: "Запишіться на 15 хвилин, і я розповім, що продається на вашій вулиці і за скільки.",
+  book: "Запишіться на 15-хвилинну розмову", sub: "Підписатися на The Nazar Note (англійською)",
+} : {
+  title: "Which City Sold the Most Homes in 2026? | Nazar Orishchin",
+  desc: "The answer to The Nazar Note quiz, plus how many homes sold in 2026 in 11 west and south metro cities.",
+  label: "Quiz answer", h1: "Maple Grove, by a nose",
+  lead: `It sold ${n(1041)} homes this year, just 23 more than Plymouth. If you guessed it, nicely done.`,
+  second: "The biggest jump was in Burnsville, with 60 more sales than in the same stretch of 2025.",
+  h2: "How did your city do?", hint: "Tap a city to see its prices and details.",
+  city: "City", sold: "Sold in 2026", vs: "vs. 2025", all: "All 11 cities",
+  src: "Houses, townhomes and condos closed Jan 1 to Dec 17 of each year. Source: NorthstarMLS, pulled Dec 17, 2026.",
+  nextH: "Curious what your home would sell for?", nextP: "Book 15 minutes and I'll tell you what's selling near you, and for how much.",
+  book: "Book a 15-minute call", sub: "Get The Nazar Note every week",
+};
+---
+<Base title={t.title} description={t.desc} lang={lang} active="/blog/" altHref={uk ? "/quiz/most-homes-sold/" : "/uk/quiz/most-homes-sold/"}>
+<article class="article">
+<p class="label">{t.label}</p>
+<h1>{t.h1}</h1>
+<p class="lead">{t.lead}</p>
+<p>{t.second}</p>
+<h2>{t.nextH}</h2>
+<p>{t.nextP}</p>
+<div class="cta"><a class="btn primary" href="/book/">{t.book}</a></div>
+<h2>{t.h2}</h2>
+<p>{t.hint}</p>
+<div class="table-wrap">
+<table class="data quiz-table">
+<thead><tr><th scope="col">{t.city}</th><th scope="col">{t.sold}</th><th scope="col">{t.vs}</th></tr></thead>
+<tbody>
+{ROWS.map(([name, a, b]) => <tr><th scope="row"><a href={slug(name)}>{name}</a></th><td>{n(a)}</td><td>{change(a, b)}</td></tr>)}
+<tr class="metro"><th scope="row">{t.all}</th><td>{n(total)}</td><td>{change(total, ROWS.reduce((s, r) => s + r[2], 0))}</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small" style="margin-top:12px">{t.src}</p>
+<p style="margin-top:24px"><a href={NOTE} target="_blank" rel="noopener">{t.sub}</a></p>
+</article>
+</Base>
+<style>
+.data.quiz-table{min-width:0}
+.data.quiz-table th,.data.quiz-table td{padding:11px 10px}
+</style>
