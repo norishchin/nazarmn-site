@@ -50,6 +50,7 @@ const THUMBS = {
   "buying-a-duplex-and-living-in-one-unit": "duplex",
   "cost-to-sell-a-house-in-minnesota": "receipt",
   "how-to-win-a-multiple-offer-situation": "offers",
+  "rental-license-rules-west-metro": "building",
 };
 
 function svg(category, icon) {
