@@ -15,14 +15,15 @@ interface Props {
   description: string;
   lang?: Lang;
   active?: string;
-  image?: string;
+  image?: string; // link preview picture, always 1200x630
+  imageAlt?: string;
   jsonld?: object[];
   noindex?: boolean;
   hideLang?: boolean;
   type?: "website" | "article";
   altHref?: string; // language switch target when the page has no twin on this site (e.g. a newsletter issue on beehiiv)
 }
-const { hideLang = false, title, description, lang = "en", active = "", image = "/images/share.jpg", jsonld = [], noindex = false, type = "website", altHref } = Astro.props;
+const { hideLang = false, title, description, lang = "en", active = "", image = "/images/share.jpg", imageAlt, jsonld = [], noindex = false, type = "website", altHref } = Astro.props;
 const path = Astro.url.pathname.endsWith("/") || Astro.url.pathname.endsWith(".html") ? Astro.url.pathname : Astro.url.pathname + "/";
 const t = UI[lang];
 const url = SITE + path;
@@ -34,6 +35,7 @@ const alt = altHref ?? (lang === "uk" ? enPath : ukTwin ?? "/uk/");
 const showHreflang = !noindex && !!ukTwin && !altHref;
 const cur = (u: string) => (u === active ? "page" : undefined);
 const bsOn = active === "/buy/" || active === "/sell/";
+const shareAlt = imageAlt ?? (lang === "uk" ? "Назар Оріщин, агент з нерухомості, RE/MAX Results" : "Nazar Orishchin, real estate agent, RE/MAX Results");
 const imageUrl = image.startsWith("http") ? image : SITE + image;
 ---
 <!doctype html>
@@ -60,10 +62,14 @@ const imageUrl = image.startsWith("http") ? image : SITE + image;
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:image" content={imageUrl}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={shareAlt}>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content={title}>
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={imageUrl}>
+<meta name="twitter:image:alt" content={shareAlt}>
 <meta name="msvalidate.01" content="B26ECEDAEC64C381F18F97C9D0D09028">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
@@ -136,6 +142,8 @@ var els=document.querySelectorAll("main .section h2, main .section .lead, main .
 // The top-of-page hero (.page-hero) is left out on purpose: fading it in hid the headline and short answer for up to ~1s and made Largest Contentful Paint slow.
 document.documentElement.classList.add("js-reveal");
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(function(){t.style.transitionDelay="";},1200);}});},{rootMargin:"0px 0px -6% 0px"});
+// Fade each block as one group: a heading inside a block that already fades must not fade a second time.
+els=Array.prototype.filter.call(els,function(el){for(var p=el.parentElement;p;p=p.parentElement){if(Array.prototype.indexOf.call(els,p)>-1)return false;}return true;});
 els.forEach(function(el){el.classList.add("reveal");var i=Array.prototype.indexOf.call(el.parentElement.children,el);el.style.transitionDelay=Math.min(i,5)*80+"ms";io.observe(el);});})();
 </script>
 <script is:inline>

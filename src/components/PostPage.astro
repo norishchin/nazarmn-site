@@ -34,7 +34,7 @@ const jsonld = [{
   ...(post.data.town ? { about: { "@type": "Place", name: `${post.data.town}, Minnesota` } } : {}),
 }];
 ---
-<Base title={`${d.title} | ${lang === "uk" ? "Назар Оріщин" : "Nazar Orishchin"}`} description={d.description} lang={lang} active="/blog/" image={post.data.thumbnail} jsonld={jsonld} type="article">
+<Base title={`${d.title} | ${lang === "uk" ? "Назар Оріщин" : "Nazar Orishchin"}`} description={d.description} lang={lang} active="/blog/" image={post.data.thumbnail} imageAlt={post.data.thumbnailAlt} jsonld={jsonld} type="article">
 <article class="article">
 <a class="arrow back" href={base} style="padding:0">{t.all}</a>
 <p class="post-meta" style="margin-top:20px">{cat}{post.data.town && ` · ${post.data.town}`} · <time datetime={post.data.date.toISOString().slice(0, 10)}>{fmtDate(post.data.date, lang)}</time> · {mins} {t.mins}</p>
