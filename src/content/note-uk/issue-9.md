@@ -40,7 +40,7 @@ en: "https://news.nazarmn.com/p/issue-9-2027-housing-outlook"
 
 Стежка Luce Line State Trail світитиметься для новорічної прогулянки, близько 2 миль (3 км) туди й назад у власному темпі. Фудтраки шукайте біля Vicksburg Lane. Можна з собакою на повідку.
 
-**Парковка біля Gleason Lake Elementary, 310 County Road 101, Plymouth** · П'ятниця, 1 січня, 17:00 до 20:00 · Безкоштовно · [Спланувати прогулянку](https://plymouthmag.com/event/luce-line-state-trail-candlelight-hike/)
+**Парковка біля Gleason Lake Elementary, 310 County Road 101, Plymouth** · П'ятниця, 1 січня, 17:00 до 20:00 · Безкоштовно · Через погоду можуть скасувати · [Перевірити перед поїздкою](https://www.dnr.state.mn.us/state-parks/event.html?id=3680)
 
 ### 2. Lebanon Hills при світлі ліхтарів
 
